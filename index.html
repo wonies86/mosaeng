@@ -455,6 +455,20 @@ img{max-width:100%}
 .seg-mini button:active{transform:scale(.98)}
 .chat-hint{margin:8px 0 0;font-size:10px;color:#B3A492;line-height:1.55;letter-spacing:-.2px}
 .chat-hint b{color:var(--ginger);font-weight:700}
+/* ---------- 텍스트 붙여넣기 → 콘티 ---------- */
+.pastebox{margin-bottom:14px}
+.paste-set>summary{list-style:none;cursor:pointer}
+.paste-set>summary::-webkit-details-marker{display:none}
+.paste-set>summary .go{transition:transform .18s ease;line-height:1}
+.paste-set[open]>summary{background:var(--quince-soft);border-style:solid}
+.paste-set[open]>summary .go{transform:rotate(45deg)}
+.paste-panel{margin-top:9px;background:#FFFCF6;border:1px solid var(--line);border-radius:14px;padding:10px}
+.paste-in{min-height:104px;font-size:12.5px;line-height:1.6;padding:9px 10px;border-radius:11px;background:#FFFDF8}
+.paste-acts{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.paste-acts .btn{flex:1 1 auto;min-width:0}
+.paste-hint{margin:7px 0 0;font-size:10px;color:#B3A492;line-height:1.5;letter-spacing:-.2px}
+.paste-hint b{color:var(--ginger);font-weight:700}
+
 .ocr-result{margin-top:9px;border:1px dashed var(--quince-line);background:#FDF6E8;border-radius:12px;padding:8px 10px}
 .ocr-result .rhead{font-size:11.5px;font-weight:700;color:var(--ginger-deep);letter-spacing:-.2px;margin-bottom:5px}
 .ocr-result .rbody{font-size:12px;line-height:1.6;color:#5E4C3B;max-height:126px;overflow:auto;white-space:pre-wrap;word-break:break-word}
@@ -789,6 +803,28 @@ code{background:#F3E9DB;border-radius:5px;padding:1px 5px;font-size:11px;font-fa
       </div>
     </div>
 
+    <div class="pastebox">
+      <details class="paste-set" id="pasteBox">
+        <summary class="ocr-pick">
+          <span class="ico">📋</span>
+          <span class="tx">
+            <b>텍스트 붙여넣기로 콘티 채우기</b>
+            <em>콘티 텍스트나 썰 붙여넣기 → 제목·컷 자동 채우기</em>
+          </span>
+          <span class="go">＋</span>
+        </summary>
+        <div class="paste-panel">
+          <textarea class="tarea paste-in" id="pasteInput" rows="5" placeholder="제목: EP.10 ...&#10;1컷: ...&#10;2컷: ...&#10;태그: #인스타툰 ..." autocomplete="off" spellcheck="false"></textarea>
+          <div class="paste-acts">
+            <button type="button" class="btn btn-line btn-sm" id="pasteClip">📋 클립보드 붙여넣기</button>
+            <button type="button" class="btn btn-primary btn-sm" id="pasteApply">✨ 콘티에 채우기</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="pasteClear">지우기</button>
+          </div>
+          <p class="paste-hint"><b>제목:</b> <b>1컷:</b> <b>메모:</b> <b>태그:</b> 형식이면 그대로 읽어요 · 형식이 없어도 줄마다 한 컷, 빈 줄로 나눈 문단을 컷으로 나눠요. 10컷 넘어도 OK.</p>
+        </div>
+      </details>
+    </div>
+
     <div class="field">
       <div class="flabel"><b>제목</b><span class="hint">예: EP.03 생강의 첫 요리</span></div>
       <input class="tinput" id="fTitle" placeholder="이번 편 제목을 적어주세요" maxlength="80">
@@ -859,7 +895,7 @@ code{background:#F3E9DB;border-radius:5px;padding:1px 5px;font-size:11px;font-fa
   <div class="sheet-body" id="dBody"></div>
   <div class="sheet-foot">
     <button class="btn btn-line" id="dEdit">✏️ 수정</button>
-    <button class="btn btn-primary" id="dCopy">📋 시루에게 제작 요청 복사</button>
+    <button class="btn btn-primary" id="dCopy">📋 피루에게 제작 요청 복사</button>
   </div>
 </section>
 
@@ -911,7 +947,7 @@ code{background:#F3E9DB;border-radius:5px;padding:1px 5px;font-size:11px;font-fa
 
     <div class="set-card">
       <h3>📖 이렇게 써요</h3>
-      <p class="desc" style="margin-bottom:4px">· 떠오를 때 <b>새 글콘티</b>로 컷을 후다닥 적기 (칸이 모자라면 <b>＋ 컷 추가</b>)<br>· 인스타에 올린 편은 목록 카드의 <b>✅ 완료</b> 한 번으로 발행완료 (다시 누르면 되돌리기)<br>· 상세 화면에서는 4단계(💡 → ✏️ → 🎨 → ✅) 중 아무거나 바로 선택<br>· <b>📋 시루에게 제작 요청 복사</b> → 채팅에 붙여넣으면 바로 인스타툰 제작<br>· 카드 왼쪽 색 띠가 진행 상태를 알려줘요</p>
+      <p class="desc" style="margin-bottom:4px">· 떠오를 때 <b>새 글콘티</b>로 컷을 후다닥 적기 (칸이 모자라면 <b>＋ 컷 추가</b>)<br>· 인스타에 올린 편은 목록 카드의 <b>✅ 완료</b> 한 번으로 발행완료 (다시 누르면 되돌리기)<br>· 상세 화면에서는 4단계(💡 → ✏️ → 🎨 → ✅) 중 아무거나 바로 선택<br>· <b>📋 피루에게 제작 요청 복사</b> → 채팅에 붙여넣으면 바로 인스타툰 제작<br>· 카드 왼쪽 색 띠가 진행 상태를 알려줘요</p>
     </div>
   </div>
   <div class="sheet-foot">
@@ -1515,6 +1551,10 @@ function paintForm(){
 function openEditor(id){
   editingId = id || null;
   ocrResetPanel();
+  const pasteBoxEl = document.getElementById('pasteBox');
+  if(pasteBoxEl) pasteBoxEl.open = false;
+  const pasteInEl = document.getElementById('pasteInput');
+  if(pasteInEl) pasteInEl.value = '';
   const it = id ? items.find(i=>i.id===id) : null;
   form = it
     ? { author:it.author, category:it.category, status:it.status, cast:(Array.isArray(it.cast)? it.cast.slice() : []),
@@ -1669,7 +1709,7 @@ function copyWithToast(text, okMsg){
 }
 async function copyText(text){
   const ok = await writeClipboard(text);
-  toast(ok ? '시루에게 보낼 콘티를 복사했어요 📋 채팅에 붙여넣기!'
+  toast(ok ? '피루에게 보낼 콘티를 복사했어요 📋 채팅에 붙여넣기!'
            : '복사가 안 됐어요. 길게 눌러 직접 복사해 주세요.');
 }
 
@@ -2056,6 +2096,201 @@ function formAsItem(){
     tags: normTags(F.tags().value),
     updated_at: nowISO()
   };
+}
+
+/* ---------- 텍스트 붙여넣기 → 콘티 ---------- */
+const PASTE_FIELD = {
+  title:  /^\s*(?:제목|타이틀|title)\s*[:：]\s*(.*)$/i,
+  cat:    /^\s*(?:카테고리|분류|category)\s*[:：]\s*(.*)$/i,
+  cast:   /^\s*(?:등장인물|인물|캐릭터|cast)\s*[:：]\s*(.*)$/i,
+  author: /^\s*(?:작성자|글쓴이|작가|author)\s*[:：]\s*(.*)$/i,
+  status: /^\s*(?:진행\s*상태|진행상태|상태|status)\s*[:：]\s*(.*)$/i,
+  memo:   /^\s*(?:메모|비고|참고|memo|note)\s*(?:[:：]\s*(.*)|)$/i,
+  tags:   /^\s*(?:해시태그|태그|hash\s*tags?|tags?)\s*[:：]\s*(.*)$/i
+};
+/* 1컷: / 1. / 1) / [1] — 앞 번호를 컷 번호로 */
+const PASTE_CUT = /^(?:(\d{1,3})\s*컷|컷\s*(\d{1,3})|(\d{1,3})\s*[.)．]\s*|\[(\d{1,3})\])\s*[:：\-–—.]?\s*(.*)$/;
+const PASTE_CAT_WORDS = [
+  { key:'wedding', words:['결혼','웨딩','신혼','예식','혼수','wedding'] },
+  { key:'daily',   words:['동거','일상','집','살림','부부','daily'] },
+  { key:'trip',    words:['캠핑','낚시','여행','트립','trip','travel'] },
+  { key:'diet',    words:['다이어트','감량','운동','식단','diet'] }
+];
+const PASTE_STAT_WORDS = [
+  { key:'done',   words:['발행완료','발행','게시','업로드'] },
+  { key:'making', words:['제작중','제작','그리는'] },
+  { key:'conti',  words:['콘티완료','콘티'] },
+  { key:'idea',   words:['아이디어','메모','구상'] }
+];
+function pasteCategoryOf(v){
+  const s = String(v || '').trim();
+  if(!s) return '';
+  const emojiHit = CATS.find(c=>s.indexOf(c.emoji) >= 0);
+  if(emojiHit) return emojiHit.key;
+  const low = s.toLowerCase();
+  let best = null;
+  PASTE_CAT_WORDS.forEach(g=>{
+    g.words.forEach(w=>{
+      if(low.indexOf(w.toLowerCase()) >= 0 && (!best || w.length > best.len)) best = { key:g.key, len:w.length };
+    });
+  });
+  return best ? best.key : '';
+}
+function pasteStatusOf(v){
+  const s = String(v || '').trim();
+  if(!s) return '';
+  const emojiHit = STATS.find(x=>s.indexOf(x.emoji) >= 0);
+  if(emojiHit) return emojiHit.key;
+  const exact = STATS.find(x=>s.indexOf(x.label) >= 0);
+  if(exact) return exact.key;
+  let best = null;
+  PASTE_STAT_WORDS.forEach(g=>{
+    g.words.forEach(w=>{
+      if(s.indexOf(w) >= 0 && (!best || w.length > best.len)) best = { key:g.key, len:w.length };
+    });
+  });
+  return best ? best.key : '';
+}
+function pasteAuthorOf(v){
+  const s = String(v || '');
+  if(!s.trim()) return '';
+  const mo = s.indexOf('모과') >= 0, sa = s.indexOf('생강') >= 0, all = s.indexOf('함께') >= 0;
+  if(all || (mo && sa)) return '함께';
+  if(mo) return '모과';
+  if(sa) return '생강';
+  return '';
+}
+function pasteCastOf(v){
+  const s = String(v || '');
+  if(!s.trim()) return [];
+  return CAST_NAMES.filter(n=>s.indexOf(n) >= 0);
+}
+/* 붙여넣은 글 → { title, author, category, status, cast, cuts, memo, tags } */
+function parsePasted(raw){
+  const src = String(raw == null ? '' : raw).replace(/\r\n?/g, '\n').replace(/^\uFEFF/, '');
+  const out = { title:'', author:'', category:'', status:'', cast:[], cuts:[], memo:'', tags:'' };
+  const cutMap = {};
+  const memoLines = [];
+  const plain = [];
+  let mode = '';
+  let curCut = 0;
+  src.split('\n').forEach(rawLine=>{
+    const t = rawLine.replace(/\s+$/, '').trim();
+    /* 메모 블록은 태그 줄이 나올 때까지 그대로 담기 ([채팅방: …] · 모과: / 생강: 포함) */
+    if(mode === 'memo'){
+      if(!t){ memoLines.push(''); return; }
+      const tg = t.match(PASTE_FIELD.tags);
+      if(tg){ out.tags = tg[1]; mode = ''; return; }
+      const mm = t.match(PASTE_FIELD.memo);
+      if(mm){ if(mm[1]) memoLines.push(mm[1]); return; }
+      memoLines.push(t);
+      return;
+    }
+    if(!t){ plain.push(''); return; }
+    if(/^[—–\-=~*_·.]{3,}$/.test(t)) return;                       /* 구분선 */
+    if(/인스타툰\s*제작\s*요청/.test(t) && !PASTE_FIELD.title.test(t)) return;  /* 복사본 머리말 */
+    let m;
+    if((m = t.match(PASTE_FIELD.title))){ out.title = m[1].trim(); return; }
+    if((m = t.match(PASTE_FIELD.cat))){ out.category = pasteCategoryOf(m[1]); return; }
+    if((m = t.match(PASTE_FIELD.cast))){ out.cast = pasteCastOf(m[1]); return; }
+    if((m = t.match(PASTE_FIELD.author))){ out.author = pasteAuthorOf(m[1]); return; }
+    if((m = t.match(PASTE_FIELD.status))){ out.status = pasteStatusOf(m[1]); return; }
+    if((m = t.match(PASTE_FIELD.tags))){ out.tags = m[1]; return; }
+    if((m = t.match(PASTE_FIELD.memo))){ mode = 'memo'; if(m[1]) memoLines.push(m[1]); return; }
+    if((m = t.match(PASTE_CUT))){
+      const n = Number(m[1] || m[2] || m[3] || m[4]);
+      if(n > 0 && n < 200){
+        curCut = n;
+        cutMap[n] = (m[5] || '').trim();
+        mode = 'cut';
+        return;
+      }
+    }
+    if(mode === 'cut' && curCut){                                  /* 컷 이어지는 줄 */
+      cutMap[curCut] = cutMap[curCut] ? cutMap[curCut] + ' / ' + t : t;
+      return;
+    }
+    plain.push(t);
+  });
+  /* 컷 번호 순서대로 (11컷 이상도 그대로) */
+  const cutKeys = Object.keys(cutMap).map(Number).sort((a, b)=> a - b);
+  out.cuts = cutKeys.map(n=> cutMap[n]);
+  out.memo = memoLines.join('\n').replace(/\n{3,}/g, '\n\n').replace(/^\n+|\s+$/g, '');
+  /* 컷 번호가 하나도 없으면: 채팅 줄은 메모로, 아니면 문단·줄 단위로 컷 나누기 */
+  if(!out.cuts.length){
+    const body = plain.slice();
+    while(body.length && !body[body.length - 1]) body.pop();
+    while(body.length && !body[0]) body.shift();
+    if(body.length){
+      const isChat = l=> /^(?:모과|생강|자두|대추|한라봉|멜론|적포도|능금|청포도|콩이)\s*[:：]/.test(l);
+      const chatN = body.filter(isChat).length;
+      const roomLine = body.some(l=> /^\s*\[채팅방:/.test(l));
+      if(chatN >= Math.max(1, Math.ceil(body.filter(Boolean).length / 2)) && (chatN || roomLine)){
+        const chat = body.filter(Boolean).filter(l=>!isRoomLine(l)).join('\n');
+        out.memo = out.memo ? chat + '\n\n' + out.memo : chat;
+      }else{
+        const blocks = [];
+        let buf = [];
+        body.forEach(l=>{
+          if(!l){ if(buf.length){ blocks.push(buf); buf = []; } }
+          else buf.push(l);
+        });
+        if(buf.length) blocks.push(buf);
+        const cuts = blocks.length > 1
+          ? blocks.map(b=> b.join(' / '))
+          : blocks[0];
+        out.cuts = cuts.slice();
+      }
+    }
+  }
+  if(out.memo && !isRoomLine(out.memo.split('\n')[0]) && /^\s*(?:모과|생강)\s*[:：]/.test(out.memo)){
+    out.memo = memoRoomSync(out.memo);
+  }
+  return out;
+}
+function applyPastedText(raw){
+  const text = String(raw == null ? '' : raw);
+  if(!text.trim()){ toast('붙여넣은 텍스트가 비어 있어요 · 콘티 내용을 넣어주세요'); return; }
+  const P = parsePasted(text);
+  const filled = P.cuts.filter(s=> String(s || '').trim()).length;
+  if(!P.title && !filled && !P.memo){ toast('콘티로 바꿀 내용을 못 찾았어요 · 제목: / 1컷: 처럼 적어주세요'); return; }
+  if(P.title) F.title().value = P.title;
+  if(P.category) form.category = P.category;
+  if(P.status) form.status = P.status;
+  if(P.author) form.author = P.author;
+  if(P.cast.length) form.cast = P.cast;
+  if(filled){
+    const n = Math.max(4, P.cuts.length);
+    form.cuts = Array.from({ length:n }, (_, i)=> P.cuts[i] || '');
+    buildCutFields(n);
+    document.querySelectorAll('#fCuts textarea').forEach((ta, i)=>{
+      ta.value = form.cuts[i] || '';
+      autosize(ta);
+    });
+  }
+  if(P.memo) F.memo().value = P.memo;
+  if(P.tags) F.tags().value = normTags(P.tags);
+  paintForm();
+  const box = document.getElementById('pasteBox');
+  if(box) box.open = false;
+  const bodyEl = document.querySelector('#shEditor .sheet-body');
+  if(bodyEl) bodyEl.scrollTo({ top:0, behavior:'smooth' });
+  toast(filled ? `텍스트를 콘티에 채웠어요 ✨ (${filled}컷)` : '텍스트를 콘티에 채웠어요 ✨ (컷은 그대로)');
+}
+async function pasteFromClipboard(){
+  const ta = document.getElementById('pasteInput');
+  try{
+    if(!navigator.clipboard || !navigator.clipboard.readText) throw new Error('unsupported');
+    const t = await navigator.clipboard.readText();
+    if(!t || !t.trim()){ toast('클립보드가 비어 있어요 · 복사한 뒤 다시 눌러주세요'); return; }
+    ta.value = t;
+    autosize(ta);
+    ta.focus();
+    toast('클립보드에서 가져왔어요 📋 ✨ 콘티에 채우기를 눌러주세요');
+  }catch(e){
+    if(ta) ta.focus();
+    toast('브라우저가 클립보드 읽기를 막았어요 · 입력칸을 길게 눌러 붙여넣기 해주세요');
+  }
 }
 
 /* ---------- 인물 카드 (모생 유니버스) ---------- */
@@ -2634,6 +2869,17 @@ document.getElementById('ocrFile').addEventListener('change', e=>{
   ocrRun(files);
 });
 document.getElementById('ocrSplit').addEventListener('click', ocrSplitCuts);
+/* 📋 텍스트 붙여넣기 → 콘티 */
+document.getElementById('pasteClip').addEventListener('click', pasteFromClipboard);
+document.getElementById('pasteApply').addEventListener('click', ()=>applyPastedText(document.getElementById('pasteInput').value));
+document.getElementById('pasteClear').addEventListener('click', ()=>{
+  const ta = document.getElementById('pasteInput');
+  ta.value = '';
+  autosize(ta);
+  ta.focus();
+  toast('붙여넣기 칸을 비웠어요');
+});
+document.getElementById('pasteInput').addEventListener('input', e=> autosize(e.target));
 document.getElementById('ocrCopy').addEventListener('click', ()=>copyText(buildCopyText(formAsItem())));
 document.getElementById('ocrClear').addEventListener('click', ()=>{
   ocrThumbClear();
