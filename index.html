@@ -147,6 +147,7 @@ img{max-width:100%}
 .cast-item .tg{
   font-size:8.5px;color:var(--ink-soft);letter-spacing:-.3px;line-height:1.2;
   text-align:center;word-break:keep-all;padding:0 1px;
+  max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
 }
 .cast-item.on{background:var(--quince-soft);border-color:var(--quince-line)}
 .cast-item.on img{border-color:var(--ginger);box-shadow:0 0 0 2px rgba(244,201,93,.4)}
@@ -194,6 +195,11 @@ img{max-width:100%}
 }
 .pc-name .mb{font-family:var(--body);font-size:10.5px;font-weight:700;color:#FFF8EE;background:var(--ginger);border-radius:999px;padding:2px 8px;letter-spacing:0}
 .pc-rel{font-size:12px;color:var(--ink-soft);margin:5px 0 0;letter-spacing:-.2px;line-height:1.45;word-break:keep-all}
+.pc-tag{
+  display:inline-block;margin-top:6px;font-size:10.5px;font-weight:700;color:var(--ginger-deep);
+  background:var(--quince-soft);border:1px solid var(--quince-line);border-radius:999px;
+  padding:2px 9px;letter-spacing:-.2px;
+}
 .pc-line{
   margin:0 0 13px;background:#FDF6E8;border:1px dashed var(--quince-line);border-radius:14px;
   padding:11px 13px;font-size:13px;line-height:1.65;color:#6B5A48;letter-spacing:-.2px;
@@ -212,6 +218,33 @@ img{max-width:100%}
 .pc-ep .tx{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .pc-ep .go{color:#B3A492;font-size:11px;flex:0 0 auto}
 .pc-none{font-size:11.5px;color:#B3A492;line-height:1.6;margin:0 0 6px}
+/* 인물 성격 수정 */
+.pc-badge{
+  display:inline-block;font-size:9px;font-weight:700;color:var(--ginger-deep);
+  background:var(--quince-soft);border:1px solid var(--quince-line);border-radius:999px;
+  padding:1px 6px;margin-left:5px;letter-spacing:-.2px;vertical-align:1px;
+}
+.pc-acts{display:flex;gap:6px;padding:0 0 13px}
+.pc-acts .btn{flex:0 1 auto}
+.pc-edit{background:#FFFCF6;border:1px solid var(--line);border-radius:16px;padding:12px 12px 10px;margin-bottom:12px}
+.pc-edit-top{display:flex;align-items:baseline;gap:6px;margin:0 0 11px;flex-wrap:wrap}
+.pc-edit-top b{font-family:var(--hand);font-size:16px;font-weight:700;color:var(--ginger-deep);letter-spacing:-.6px}
+.pc-edit-top span{font-size:10px;color:#B3A492;letter-spacing:-.2px}
+.pc-edit .field{margin-bottom:9px}
+.pc-edit .flabel{margin-bottom:4px;font-size:11px}
+.pc-edit .flabel b{font-size:11.5px}
+.pc-edit .tinput{height:41px;font-size:13.5px;padding:0 11px}
+.pc-edit .tarea{font-size:13.5px;min-height:96px;padding:10px 11px;line-height:1.6}
+.ce-row{display:flex;gap:7px}
+.ce-row .field{flex:1;min-width:0}
+.ce-acts{display:flex;gap:7px;margin-top:3px}
+.ce-acts .btn{flex:1}
+.ce-reset{
+  display:block;width:100%;margin-top:9px;padding:5px 0;
+  font-size:10.5px;color:#B3A492;letter-spacing:-.2px;text-align:center;
+  text-decoration:underline;text-underline-offset:2px;
+}
+.ce-reset.arm{color:#B4563F;font-weight:700;text-decoration:none}
 
 /* ---------- search + chips ---------- */
 .searchbar{padding:14px 0 0}
@@ -1120,6 +1153,53 @@ const CHARACTERS = [
 ];
 const charOf = name => CHARACTERS.find(c=>c.name===name);
 const CAST_NAMES = CHARACTERS.map(c=>c.name);
+
+/* ---------- 인물 성격 수정 · localStorage에 캐릭터별로 저장 ---------- */
+const LS_CHARS = 'mosaeng.charOverrides.v1';
+const CHAR_FIELDS = ['tag','mbti','role','rel','line'];
+/* 기본값은 최초 CHARACTERS를 건드리기 전에 따로 보관 (복원용) */
+const CHAR_DEFAULTS = CHARACTERS.map(c => Object.assign({}, c));
+let charOverrides = {};
+
+function charDefaultOf(name){
+  return CHAR_DEFAULTS.find(c => c.name === name) || null;
+}
+function charHasOverride(name){
+  return !!(charOverrides && charOverrides[name] && Object.keys(charOverrides[name]).length);
+}
+/* 저장된 수정값을 CHARACTERS 위에 병합 (기존 콘티·에피소드 데이터는 그대로) */
+function applyCharOverrides(){
+  CHARACTERS.forEach(c=>{
+    const d = charDefaultOf(c.name);
+    const o = (charOverrides && charOverrides[c.name]) || null;
+    CHAR_FIELDS.forEach(f=>{
+      if(o && typeof o[f] === 'string' && o[f].length) c[f] = o[f];
+      else if(d) c[f] = d[f];
+    });
+  });
+}
+function loadCharOverrides(){
+  try{
+    const raw = localStorage.getItem(LS_CHARS);
+    const o = raw ? JSON.parse(raw) : {};
+    charOverrides = (o && typeof o === 'object' && !Array.isArray(o)) ? o : {};
+  }catch(e){ charOverrides = {}; }
+  applyCharOverrides();
+}
+function saveCharOverrides(){
+  try{ localStorage.setItem(LS_CHARS, JSON.stringify(charOverrides)); return true; }
+  catch(e){ toast('저장 공간이 부족해요 😢'); return false; }
+}
+/* 인물 설정을 AI 프롬프트에 붙여넣을 수 있게 텍스트로 */
+function charSettingsText(c){
+  const lines = [`📝 모생일기 인물 설정 · ${c.name}`, ''];
+  lines.push(`성향: ${c.tag || '-'}`);
+  lines.push(`MBTI: ${c.mbti || '-'}`);
+  lines.push(`역할: ${c.role || '-'}`);
+  lines.push(`관계: ${c.rel || '-'}`);
+  lines.push(`성격·특징: ${c.line || '-'}`);
+  return lines.join('\n');
+}
 /* 한글 조사: 받침 있으면 앞의 것, 없으면 뒤의 것 (멜론이 / 자두가) */
 function josa(name, withJong, withoutJong){
   const s = String(name || '').trim();
@@ -1372,11 +1452,11 @@ function renderStats(){
 function renderCast(){
   document.getElementById('castCount').textContent = `${CHARACTERS.length}명`;
   document.getElementById('castGrid').innerHTML = CHARACTERS.map(c=>`
-    <button type="button" class="cast-item ${filter.cast===c.name?'on':''}" data-char="${c.name}"
-      aria-label="${c.name} 인물 카드 · ${c.role}" aria-pressed="${filter.cast===c.name}">
-      <img src="${c.img}" alt="${c.name}">
-      <span class="nm">${c.name}</span>
-      <span class="tg">${c.tag}</span>
+    <button type="button" class="cast-item ${filter.cast===c.name?'on':''}" data-char="${esc(c.name)}"
+      aria-label="${esc(c.name)} 인물 카드 · ${esc(c.role)}" aria-pressed="${filter.cast===c.name}">
+      <img src="${c.img}" alt="${esc(c.name)}">
+      <span class="nm">${esc(c.name)}</span>
+      <span class="tg">${esc(c.tag)}</span>
     </button>`).join('');
 }
 
@@ -1671,6 +1751,15 @@ function buildCopyText(it){
   lines.push(`제목: ${it.title || '(제목 없음)'}`);
   lines.push(`카테고리: ${c.emoji} ${c.label}`);
   lines.push(`등장인물: ${who}`);
+  /* 성격을 직접 수정한 인물만 제작 요청에 함께 실어보냄 (기본값만 쓰는 경우 예전과 동일) */
+  const tuned = cast.filter(n => charHasOverride(n) && charOf(n));
+  if(tuned.length){
+    lines.push('인물 설정:');
+    tuned.forEach(n=>{
+      const cc = charOf(n);
+      lines.push(`- ${n}: ${[cc.tag, cc.mbti].filter(Boolean).join(' · ')} / 관계: ${cc.rel} / 성격: ${cc.line}`);
+    });
+  }
   lines.push('');
   const cuts = (it.cuts||[]).map((t,i)=>({t:(t||'').trim(), i})).filter(x=>x.t);
   if(cuts.length) cuts.forEach(x=>lines.push(`${x.i+1}컷: ${x.t}`));
@@ -2295,38 +2384,151 @@ async function pasteFromClipboard(){
 
 /* ---------- 인물 카드 (모생 유니버스) ---------- */
 let profileName = null;
+let profileEditing = false;
+let resetArmTimer = null;
 function episodesOf(name){
   return sorted().filter(it => castOf(it).indexOf(name) >= 0);
+}
+function profileHeadHTML(c){
+  return `
+    <div class="pc-head">
+      <img class="pc-av" src="${c.img}" alt="${esc(c.name)}">
+      <div class="pc-id">
+        <p class="pc-universe">모생 유니버스 · CHARACTER${charHasOverride(c.name)?'<span class="pc-badge">내가 수정함</span>':''}</p>
+        <h3 class="pc-name">${esc(c.name)}<span class="mb">${esc(c.mbti)}</span></h3>
+        <p class="pc-rel">${esc(c.rel)}</p>
+        ${c.tag ? `<span class="pc-tag">${esc(c.tag)}</span>` : ''}
+      </div>
+    </div>`;
 }
 function openProfile(name){
   const c = charOf(name);
   if(!c) return;
   profileName = name;
+  profileEditing = false;
   const eps = episodesOf(name);
   document.getElementById('pcHead').textContent = '인물 카드';
   document.getElementById('pcBody').innerHTML = `
-    <div class="pc-head">
-      <img class="pc-av" src="${c.img}" alt="${c.name}">
-      <div class="pc-id">
-        <p class="pc-universe">모생 유니버스 · CHARACTER</p>
-        <h3 class="pc-name">${c.name}<span class="mb">${c.mbti}</span></h3>
-        <p class="pc-rel">${c.rel}</p>
-      </div>
+    ${profileHeadHTML(c)}
+    <p class="pc-line"><span class="q">“</span>${esc(c.line).replace(/\n/g,'<br>')}<span class="q">”</span></p>
+    <div class="pc-acts">
+      <button type="button" class="btn btn-line btn-sm" data-act="edit">✏️ 성격 수정</button>
+      <button type="button" class="btn btn-ghost btn-sm" data-act="copy">📋 인물 설정 복사</button>
     </div>
-    <p class="pc-line"><span class="q">“</span>${c.line}<span class="q">”</span></p>
     <div class="pc-eps">
-      <span class="lb">${c.name} 나오는 콘티 <b>${eps.length}편</b></span>
+      <span class="lb">${esc(c.name)} 나오는 콘티 <b>${eps.length}편</b></span>
       ${eps.length
         ? eps.slice(0,3).map(it=>`<button type="button" class="pc-ep" data-ep="${it.id}">
             <span class="em">${statOf(it.status).emoji}</span>
             <span class="tx">${esc(it.title || '(제목 없음)')}</span>
             <span class="go">›</span></button>`).join('')
           + (eps.length > 3 ? `<p class="pc-none">외 ${eps.length-3}편 더 있어요</p>` : '')
-        : `<p class="pc-none">아직 ${c.name}${josa(c.name,'이','가')} 나오는 콘티가 없어요.<br>새 글콘티를 쓰면서 등장인물로 골라보세요.</p>`}
+        : `<p class="pc-none">아직 ${esc(c.name)}${josa(c.name,'이','가')} 나오는 콘티가 없어요.<br>새 글콘티를 쓰면서 등장인물로 골라보세요.</p>`}
     </div>`;
   const fb = document.getElementById('pcFilter');
+  fb.hidden = false;
+  fb.parentElement.hidden = false;
   fb.textContent = `${c.name} 콘티 모아보기 (${eps.length}편)`;
+  document.getElementById('pcBody').scrollTop = 0;
   openSheet('shCast','bdCast');
+}
+
+/* 성격 수정 폼 (인물 카드 안에 인라인으로) */
+function openProfileEdit(name){
+  const c = charOf(name);
+  if(!c) return;
+  profileName = name;
+  profileEditing = true;
+  document.getElementById('pcHead').textContent = '성격 수정';
+  document.getElementById('pcBody').innerHTML = `
+    ${profileHeadHTML(c)}
+    <div class="pc-edit">
+      <div class="pc-edit-top"><b>✏️ ${esc(c.name)} 성격 수정</b><span>저장하면 카드·메인 태그에 바로 반영</span></div>
+      <div class="field">
+        <div class="flabel"><b>성향 태그</b><span class="hint">카드에 보이는 한 줄</span></div>
+        <input class="tinput" id="ceTag" value="${esc(c.tag)}" placeholder="예: E 하이텐션" maxlength="24" autocomplete="off" enterkeyhint="done">
+      </div>
+      <div class="ce-row">
+        <div class="field">
+          <div class="flabel"><b>MBTI</b></div>
+          <input class="tinput" id="ceMbti" value="${esc(c.mbti)}" placeholder="예: E" maxlength="8" autocomplete="off" enterkeyhint="done">
+        </div>
+        <div class="field">
+          <div class="flabel"><b>역할</b></div>
+          <input class="tinput" id="ceRole" value="${esc(c.role)}" placeholder="예: 나 · E" maxlength="24" autocomplete="off" enterkeyhint="done">
+        </div>
+      </div>
+      <div class="field">
+        <div class="flabel"><b>관계</b></div>
+        <input class="tinput" id="ceRel" value="${esc(c.rel)}" placeholder="예: 모과의 남편" maxlength="60" autocomplete="off" enterkeyhint="done">
+      </div>
+      <div class="field">
+        <div class="flabel"><b>성격 · 특징</b><span class="hint">말투·습관까지 자유롭게</span></div>
+        <textarea class="tarea" id="ceLine" rows="4" placeholder="예: 무뚜뚝하지만 챙길 건 다 챙기는 I. 말수 적고, 웃음 대신 한숨으로 대답함.">${esc(c.line)}</textarea>
+      </div>
+      <div class="ce-acts">
+        <button type="button" class="btn btn-primary btn-sm" data-act="save">저장</button>
+        <button type="button" class="btn btn-ghost btn-sm" data-act="cancel">취소</button>
+      </div>
+      <button type="button" class="ce-reset" data-act="reset"${charHasOverride(name)?'':' hidden'}>기본값 복원</button>
+    </div>`;
+  const fb = document.getElementById('pcFilter');
+  fb.hidden = true;
+  fb.parentElement.hidden = true;
+  const ta = document.getElementById('ceLine');
+  if(ta){ ceAutosize(ta); }
+  document.getElementById('pcBody').scrollTop = 0;
+}
+function ceAutosize(ta){
+  ta.style.height = 'auto';
+  ta.style.height = Math.min(260, Math.max(96, ta.scrollHeight + 2)) + 'px';
+}
+function readCharEditForm(){
+  const g = id => document.getElementById(id);
+  const tagEl = g('ceTag');
+  if(!tagEl) return null;
+  const raw = {
+    tag: tagEl.value, mbti: g('ceMbti').value, role: g('ceRole').value,
+    rel: g('ceRel').value, line: g('ceLine').value
+  };
+  const out = {};
+  CHAR_FIELDS.forEach(f=>{
+    /* 줄바꿈·들여쓰기는 살리고 양 끝 공백만 정리 */
+    out[f] = (f === 'line'
+      ? String(raw[f] ?? '').replace(/[ ]+$/gm,'').trim()
+      : String(raw[f] ?? '').replace(/\s+/g,' ').trim());
+  });
+  return out;
+}
+function saveCharEdit(name){
+  const vals = readCharEditForm();
+  if(!vals) return;
+  const d = charDefaultOf(name);
+  const o = {};
+  CHAR_FIELDS.forEach(f=>{
+    /* 기본값과 같거나 비었으면 저장하지 않음 */
+    if(vals[f] && (!d || vals[f] !== d[f])) o[f] = vals[f];
+  });
+  if(Object.keys(o).length) charOverrides[name] = o;
+  else delete charOverrides[name];
+  if(!saveCharOverrides()) return;
+  applyCharOverrides();
+  renderAll();
+  openProfile(name);
+  toast(`${name} 성격을 저장했어요 ✏️`);
+}
+function resetCharEdit(name){
+  delete charOverrides[name];
+  if(!saveCharOverrides()) return;
+  applyCharOverrides();
+  renderAll();
+  openProfile(name);
+  toast(`${name} 성격을 기본값으로 되돌렸어요`);
+}
+function copyCharSettings(name){
+  const c = charOf(name);
+  if(!c) return;
+  copyWithToast(charSettingsText(c), '인물 설정을 복사했어요 📋');
 }
 
 /* ---------- status ---------- */
@@ -3045,7 +3247,34 @@ document.getElementById('pcFilter').addEventListener('click', ()=>{
     if(t && t.scrollIntoView) t.scrollIntoView({ behavior:'smooth', block:'start' });
   }, 220);
 });
+document.getElementById('pcBody').addEventListener('input', e=>{
+  if(e.target && e.target.id === 'ceLine') ceAutosize(e.target);
+});
 document.getElementById('pcBody').addEventListener('click', e=>{
+  const act = e.target.closest('[data-act]');
+  if(act && profileName){
+    const a = act.dataset.act;
+    if(a === 'edit'){ openProfileEdit(profileName); return; }
+    if(a === 'cancel'){ openProfile(profileName); return; }
+    if(a === 'save'){ saveCharEdit(profileName); return; }
+    if(a === 'copy'){ copyCharSettings(profileName); return; }
+    if(a === 'reset'){
+      if(!act.classList.contains('arm')){
+        act.classList.add('arm');
+        act.textContent = '정말 기본값으로? 한 번 더 누르기';
+        clearTimeout(resetArmTimer);
+        resetArmTimer = setTimeout(()=>{
+          if(!act.isConnected) return;
+          act.classList.remove('arm');
+          act.textContent = '기본값 복원';
+        }, 4000);
+        return;
+      }
+      clearTimeout(resetArmTimer);
+      resetCharEdit(profileName);
+      return;
+    }
+  }
   const ep = e.target.closest('[data-ep]');
   if(!ep) return;
   const id = ep.dataset.ep;
@@ -3431,6 +3660,7 @@ document.getElementById('sImportFile').addEventListener('change', async e=>{
 
 /* ---------- boot ---------- */
 loadLocal();
+loadCharOverrides();
 loadChat();
 seed();
 applySeeds();
