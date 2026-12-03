@@ -859,8 +859,8 @@ code{background:#F3E9DB;border-radius:5px;padding:1px 5px;font-size:11px;font-fa
     </div>
 
     <div class="field">
-      <div class="flabel"><b>제목</b><span class="hint">예: EP.03 생강의 첫 요리</span></div>
-      <input class="tinput" id="fTitle" placeholder="이번 편 제목을 적어주세요" maxlength="80">
+      <div class="flabel"><b>제목 (선택)</b><span class="hint">비워두면 (제목 없음) · 예: EP.03 생강의 첫 요리</span></div>
+      <input class="tinput" id="fTitle" placeholder="이번 편 제목 (안 적어도 저장돼요)" maxlength="80">
     </div>
 
     <div class="field">
@@ -1503,11 +1503,11 @@ function renderList(){
     const extraHtml = extra.length
       ? `<span class="cast-mini" aria-label="등장 ${extra.join('·')}">${extra.slice(0,4).map(x=>`<img src="${charOf(x).img}" alt="${x}" title="${x}">`).join('')}${extra.length>4?`<span class="cast-more">+${extra.length-4}</span>`:''}</span>`
       : '';
-    return `<article class="card" data-id="${it.id}" data-status="${it.status}" tabindex="0" role="button" aria-label="${esc(it.title)} 상세 보기">
+    return `<article class="card" data-id="${it.id}" data-status="${it.status}" tabindex="0" role="button" aria-label="${esc(it.title || '(제목 없음)')} 상세 보기">
       <div class="card-top">
         <span class="pill ${it.status}">${s.emoji} ${s.label}</span>
         <span class="cat-tag">${c.emoji} ${c.label}</span>
-        <button type="button" class="done-toggle${isDone?' is-done':''}" data-done="${it.id}" aria-pressed="${isDone}" aria-label="${esc(it.title)} · ${isDone?'발행완료, 누르면 이전 상태로 돌려요':'발행완료로 체크'}">${isDone ? '✅ 발행완료' : '<span class="ck">✓</span> 완료'}</button>
+        <button type="button" class="done-toggle${isDone?' is-done':''}" data-done="${it.id}" aria-pressed="${isDone}" aria-label="${esc(it.title || '(제목 없음)')} · ${isDone?'발행완료, 누르면 이전 상태로 돌려요':'발행완료로 체크'}">${isDone ? '✅ 발행완료' : '<span class="ck">✓</span> 완료'}</button>
       </div>
       <h3 class="card-title">${esc(it.title || '(제목 없음)')}</h3>
       <p class="card-excerpt">${excerpt}</p>
@@ -1579,7 +1579,7 @@ function buildCutFields(count){
   document.getElementById('fCuts').innerHTML = Array.from({length:n}, (_,i)=>`
     <div class="cutrow">
       <span class="cutno">${i+1}컷</span>
-      <textarea data-cut="${i}" rows="2" placeholder="${cutPlaceholder(i)}"></textarea>
+      <textarea data-cut="${i}" rows="2" placeholder="${cutPlaceholder(i, n)}"></textarea>
     </div>`).join('')
     + '<button type="button" class="add-cut" id="fAddCut">＋ 컷 추가</button>';
   document.querySelectorAll('#fCuts textarea').forEach(ta=>{
@@ -1590,9 +1590,15 @@ function buildCutFields(count){
     autosize(ta);
   });
 }
-const CUT_PH = ['첫 장면 · 상황과 첫 대사','이어지는 장면 · 표정/행동','반전이나 웃음 포인트','마무리 · 내레이션/여운'];
-function cutPlaceholder(i){
-  return i < CUT_PH.length ? CUT_PH[i] : `${i+1}컷 상황·대사`;
+/* 컷 수에 따라 첫 칸·마지막 칸 힌트가 따라 움직인다 (5컷·6컷·7컷… 추가해도 마무리 힌트는 마지막 칸에만) */
+const CUT_PH_FIRST = '첫 장면 · 상황과 첫 대사';
+const CUT_PH_MID = '이어지는 장면 · 표정/행동';
+const CUT_PH_LAST = '마지막 컷 · 마무리/여운';
+function cutPlaceholder(i, total){
+  const n = Math.max(1, Number(total) || 4);
+  if(i <= 0) return CUT_PH_FIRST;
+  if(i >= n - 1) return CUT_PH_LAST;
+  return CUT_PH_MID;
 }
 document.getElementById('fCuts').addEventListener('click', e=>{
   if(!e.target.closest('#fAddCut')) return;
@@ -1601,7 +1607,11 @@ document.getElementById('fCuts').addEventListener('click', e=>{
   buildCutFields(form.cuts.length);
   const tas = [...document.querySelectorAll('#fCuts textarea')];
   tas.forEach((ta,i)=>{ ta.value = form.cuts[i] || ''; autosize(ta); });
-  if(tas.length) tas[tas.length-1].focus();
+  const last = tas[tas.length-1];
+  if(last){
+    last.focus();
+    last.scrollIntoView({ block:'nearest' });
+  }
 });
 function autosize(ta){ ta.style.height='auto'; ta.style.height = Math.max(44, ta.scrollHeight)+'px'; }
 
@@ -1642,7 +1652,7 @@ function openEditor(id){
     : { author:'모과', category:'wedding', status:'idea', cuts:['','','',''], cast:[] };
   document.getElementById('edTitle').textContent = it ? '콘티 수정' : '새 글콘티';
   document.getElementById('edDelete').hidden = !it;
-  F.title().value = it ? it.title : '';
+  F.title().value = it ? (it.title || '') : '';
   F.memo().value = it ? (it.memo||'') : '';
   F.tags().value = it ? (it.tags||'') : '';
   buildCutFields(form.cuts.length);
@@ -1658,9 +1668,14 @@ function openEditor(id){
 
 function saveEditor(){
   const title = F.title().value.trim();
-  if(!title){ toast('제목을 먼저 적어주세요 ✏️'); F.title().focus(); return; }
   const cuts = [...document.querySelectorAll('#fCuts textarea')].map(t=>t.value.trim());
-  while(cuts.length > 4 && !cuts[cuts.length-1]) cuts.pop();
+  const memo = F.memo().value.trim();
+  /* 제목은 선택사항 · 제목·컷·메모가 모두 비어 있는 빈 글만 막는다 */
+  if(!title && !memo && !cuts.some(t=>t)){
+    toast('제목이나 콘티 내용을 적어주세요 ✏️'); F.title().focus(); return;
+  }
+  /* 사용자가 ＋로 늘린 컷 수는 그대로 유지 (뒤쪽 칸이 비어 있어도 줄이지 않음) */
+  while(cuts.length < 4) cuts.push('');
   const payload = {
     title,
     author: form.author,
@@ -1668,7 +1683,7 @@ function saveEditor(){
     category: form.category,
     status: form.status,
     cuts,
-    memo: F.memo().value.trim(),
+    memo,
     tags: normTags(F.tags().value)
   };
   const t = nowISO();
