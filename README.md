@@ -43,7 +43,7 @@
 | 🧵 스레드 맛보기 문구 | 에피소드 제목·1컷을 이용한 1~2줄 훅 + `@mosaeng.toon` 안내를 자동 작성, 복사해서 스레드에 게시 |
 | 저장 | 브라우저 localStorage 즉시 저장 (인터넷 없어도 저장됨) |
 | 백업 | ⚙ 설정에서 JSON 내보내기 / 가져오기 |
-| 둘이 같이 | ⚙ 설정에 Supabase URL·anon key를 넣으면 두 폰이 실시간 동기화 |
+| 둘이 같이 | ⚙ 설정에 Supabase URL·anon key를 넣으면 두 폰이 실시간 동기화 (SQL 복사·공유 코드 호환) |
 
 ## 💬 채팅방명 · 화자 (모과 / 생강)
 
@@ -75,10 +75,14 @@
 ## 두 사람 폰에서 같이 쓰기 (Supabase, 무료)
 
 1. https://supabase.com 에서 **New project** 하나 만들기 (무료 플랜으로 충분)
-2. 왼쪽 **SQL Editor** → [`supabase_schema.sql`](supabase_schema.sql) 내용을 붙여넣고 **Run**
-3. **Project Settings → API** 에서 **Project URL** 과 **anon public** 키 복사
-4. 앱 오른쪽 위 **⚙️ → 두 사람 폰에서 같이 쓰기** 에 두 값을 붙여넣고 **연결하기**
-5. 상대 폰에서는 **설정 코드 복사** 로 코드를 보내고, 그 폰에서 **코드로 불러오기** → 끝
+2. 앱 **⚙️ → ① Supabase SQL (한 번만 실행)** 에서 **SQL 복사** → 왼쪽 **SQL Editor** 에 붙여넣고 **Run**
+   - 이미 `check`·`냉장고북`과 같은 **mosaeng-sync** 프로젝트를 쓰고 있어도 이 SQL을 한 번 실행해야 `mosaeng_contis` 테이블이 생깁니다. 다시 실행해도 안전합니다.
+3. **Project Settings → API** 에서 **Project URL** 과 **View legacy API keys → anon public**(`eyJ…`) 키 복사
+   - 새 `sb_publishable_…` 키가 아니라 legacy **anon public** 키여야 연결됩니다.
+4. 앱 **⚙️ → ② ☁️ 두 사람 폰에서 같이 쓰기** 에 두 값을 붙여넣고 **연결하기**
+5. 상대 폰에서는 **공유 코드 복사** 로 코드를 보내고, 그 폰에서 **코드로 연결** → 끝
+   - `MOSAENG1:` 코드는 물론 `check`의 `WEDDING1:`, `냉장고북`의 `RECIPE1:` 공유 코드도 그대로 붙여넣으면 연결됩니다.
+6. 연결된 뒤에는 **☁️ 클라우드에서 다시 받기** 로 언제든 수동으로 최신 상태를 받아올 수 있습니다.
 
 > anon key는 두 사람만 공유하세요. 테이블이 anon에게 열려 있어서 키를 아는 사람은 콘티를 볼 수 있습니다. (개인 메모장 용도)
 

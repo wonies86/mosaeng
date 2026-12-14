@@ -590,6 +590,15 @@ details.howto summary{cursor:pointer;color:var(--ginger);font-weight:700;font-si
 details.howto ol{padding-left:17px;margin:7px 0 0}
 details.howto li{margin-bottom:4px}
 code{background:#F3E9DB;border-radius:5px;padding:1px 5px;font-size:11px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.set-hint{font-size:10.5px;color:#B3A492;line-height:1.6;letter-spacing:-.2px;margin:-1px 0 8px}
+.set-hint b{color:#8A7761;font-weight:700}
+.set-card textarea.sql{
+  width:100%;height:132px;resize:vertical;border:1px solid var(--line);border-radius:12px;
+  background:#FFFDF8;padding:9px 10px;color:#6B5B49;letter-spacing:0;
+  font:10.5px/1.55 ui-monospace,SFMono-Regular,Menlo,monospace;
+  white-space:pre;overflow:auto;-webkit-overflow-scrolling:touch;
+}
+.set-card .code-out{font:11px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:0;color:#6B5B49;height:auto;padding:9px 10px}
 
 /* ---------- 툴바 (릴스·해시태그) ---------- */
 .quickbar{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:11px}
@@ -944,26 +953,42 @@ code{background:#F3E9DB;border-radius:5px;padding:1px 5px;font-size:11px;font-fa
   </div>
   <div class="sheet-body">
     <div class="set-card">
-      <h3>☁️ 두 사람 폰에서 같이 쓰기</h3>
+      <h3>① Supabase SQL (한 번만 실행)</h3>
+      <p class="desc">supabase.com → <b>New project</b> → 왼쪽 <b>SQL Editor</b>에 아래를 통째로 붙여넣고 <b>Run</b>. 이미 만들었다면 건너뛰세요.</p>
+      <textarea class="sql" id="sSql" rows="8" readonly spellcheck="false" aria-label="Supabase SQL"></textarea>
+      <div class="set-row">
+        <button class="btn btn-primary btn-sm" id="sCopySql">SQL 복사</button>
+      </div>
+      <p class="set-hint" style="margin-top:9px;margin-bottom:0">이미 check·냉장고북을 쓰던 <b>mosaeng-sync</b> 프로젝트라도 이 SQL을 1번 실행해야 콘티 노트용 테이블(<b>mosaeng_contis</b>)이 생겨요. 다시 실행해도 안전해요.</p>
+    </div>
+
+    <div class="set-card">
+      <h3>② ☁️ 두 사람 폰에서 같이 쓰기</h3>
       <p class="desc">Supabase 무료 프로젝트를 하나 만들고 <b>URL</b>과 <b>anon key</b>를 넣으면, 모과·생강 폰에서 같은 콘티가 실시간으로 맞춰져요. 넣지 않으면 이 폰에만 저장됩니다.</p>
       <input class="tinput" id="sUrl" placeholder="https://xxxxxxxx.supabase.co" autocomplete="off" spellcheck="false">
       <input class="tinput" id="sKey" placeholder="anon public key (eyJhbGciOi...)" autocomplete="off" spellcheck="false">
+      <p class="set-hint">새 <b>sb_publishable_…</b> 키가 아니라 <b>Project Settings → API → View legacy API keys</b>의 <b>anon public</b>(eyJ…) 키를 넣어 주세요.</p>
       <div class="set-row">
         <button class="btn btn-line btn-sm" id="sConnect">연결하기</button>
         <button class="btn btn-ghost btn-sm" id="sDisconnect">연결 해제</button>
       </div>
       <div class="set-state" id="sState">아직 연결하지 않았어요 · 이 폰에만 저장 중</div>
       <div class="set-row">
-        <button class="btn btn-ghost btn-sm" id="sCopyCode">설정 코드 복사</button>
-        <button class="btn btn-ghost btn-sm" id="sPasteCode">코드로 불러오기</button>
+        <button class="btn btn-ghost btn-sm" id="sPull" hidden>☁️ 클라우드에서 다시 받기</button>
       </div>
+      <div class="set-row">
+        <button class="btn btn-ghost btn-sm" id="sCopyCode">공유 코드 복사</button>
+        <button class="btn btn-ghost btn-sm" id="sPasteCode">코드로 연결</button>
+      </div>
+      <input class="tinput code-out" id="sCodeOut" readonly hidden spellcheck="false" aria-label="공유 코드" onclick="this.select()">
+      <p class="set-hint" style="margin-top:8px">check·냉장고북에서 쓰던 <b>공유 코드</b>도 그대로 붙여넣어 바로 연결할 수 있어요. 코드에는 Supabase 주소·anon key가 함께 들어 있으니 카톡으로만 주고받고 공개 게시판·SNS에는 올리지 마세요.</p>
       <details class="howto">
         <summary>Supabase 준비 방법 (5분)</summary>
         <ol>
           <li>supabase.com 로그인 → <b>New project</b> 만들기</li>
-          <li>왼쪽 <b>SQL Editor</b>에 <code>supabase_schema.sql</code> 내용 붙여넣고 <b>Run</b></li>
-          <li><b>Project Settings → API</b>에서 <b>Project URL</b>과 <b>anon public</b> 키를 복사</li>
-          <li>위 두 칸에 붙여넣고 <b>연결하기</b> → 생강 폰에는 <b>설정 코드</b>를 복사해 보내면 끝</li>
+          <li>왼쪽 <b>SQL Editor</b>에 위 <b>SQL 복사</b>로 복사한 내용을 붙여넣고 <b>Run</b><br><span class="set-hint" style="margin:0">— 테이블·권한·실시간이 한 번에 준비돼요</span></li>
+          <li><b>Project Settings → API</b>에서 <b>Project URL</b>과 <b>View legacy API keys</b>의 <b>anon public</b> 키를 복사</li>
+          <li>위 두 칸에 붙여넣고 <b>연결하기</b> → 생강 폰에는 <b>공유 코드</b>를 복사해 보내면 끝</li>
         </ol>
       </details>
     </div>
@@ -1094,6 +1119,84 @@ code{background:#F3E9DB;border-radius:5px;padding:1px 5px;font-size:11px;font-fa
 </section>
 
 <div class="toast" id="toast"></div>
+
+<script type="text/plain" id="mosaengSqlSrc">
+-- =========================================================
+--  모생일기 · 콘티 노트 — Supabase 스키마
+--  Supabase 대시보드 → SQL Editor 에 통째로 붙여넣고 [Run]
+--  (한 번만 실행하면 됩니다. 다시 실행해도 안전합니다.)
+-- =========================================================
+
+create table if not exists public.mosaeng_contis (
+  id          uuid primary key,
+  title       text        not null default '',
+  author      text        not null default '모과',      -- 모과 | 생강 | 함께
+  cast        text[]      not null default '{}',         -- 등장인물: 모과 | 생강 | 자두 | 대추 | 한라봉 | 멜론 | 적포도 | 능금 | 청포도 | 콩이
+  category    text        not null default 'wedding',   -- wedding | daily | trip | diet
+  status      text        not null default 'idea',      -- idea | conti | making | done
+  cuts        jsonb       not null default '["","","",""]'::jsonb,  -- 컷 배열 (4칸 기본, 9컷까지 늘어남)
+  memo        text        not null default '',
+  tags        text        not null default '',
+  deleted     boolean     not null default false,        -- 양쪽 폰 동기화용 소프트 삭제
+  created_at  timestamptz not null default now(),
+  updated_at  timestamptz not null default now()
+);
+
+-- 이미 만들어 둔 테이블(=cast 컬럼이 없는 예전 스키마)에도 안전하게 추가
+-- 이 줄을 실행하지 않으면 앱은 cast 없이 저장을 계속합니다(둘 다 정상 동작).
+alter table public.mosaeng_contis
+  add column if not exists cast text[] not null default '{}';
+
+-- 최근 수정순 조회용
+create index if not exists mosaeng_contis_updated_idx
+  on public.mosaeng_contis (updated_at desc);
+
+-- 같은 콘티를 두 폰에서 동시에 고쳐도 마지막 저장이 이기도록 updated_at 자동 갱신
+create or replace function public.mosaeng_touch_updated_at()
+returns trigger language plpgsql as $$
+begin
+  new.updated_at := now();
+  return new;
+end $$;
+
+drop trigger if exists mosaeng_touch on public.mosaeng_contis;
+create trigger mosaeng_touch
+  before update on public.mosaeng_contis
+  for each row execute function public.mosaeng_touch_updated_at();
+
+-- ---------------------------------------------------------
+-- 접근 권한 (RLS)
+--  두 사람만 아는 anon key로 접근하는 사적인 메모장이라
+--  anon 역할에 읽기/쓰기를 열어 둡니다.
+--  anon key는 절대 공개 게시판·SNS에 붙이지 마세요.
+-- ---------------------------------------------------------
+alter table public.mosaeng_contis enable row level security;
+
+drop policy if exists "mosaeng all for anon" on public.mosaeng_contis;
+create policy "mosaeng all for anon"
+  on public.mosaeng_contis
+  for all
+  to anon, authenticated
+  using (true)
+  with check (true);
+
+-- ---------------------------------------------------------
+-- 실시간(Realtime) 구독 켜기
+-- ---------------------------------------------------------
+do $$
+begin
+  begin
+    alter publication supabase_realtime add table public.mosaeng_contis;
+  exception when duplicate_object then
+    null;  -- 이미 추가되어 있으면 그대로 둠
+  end;
+end $$;
+
+-- ---------------------------------------------------------
+-- 확인용 (선택): 테이블이 잘 만들어졌는지 보기
+-- select count(*) from public.mosaeng_contis;
+-- ---------------------------------------------------------
+</script>
 
 <script>
 /* =========================================================
@@ -1524,6 +1627,8 @@ function renderAll(){ renderStats(); renderCatChips(); renderCast(); renderList(
 
 function renderSyncDot(){
   const dot = document.getElementById('syncDot');
+  const pull = document.getElementById('sPull');
+  if(pull) pull.hidden = (syncState === 'off');
   if(syncState === 'off'){ dot.hidden = true; return; }
   dot.hidden = false;
   dot.className = 'sync-dot ' + (syncState==='on' ? 'on' : syncState==='err' ? 'err' : '');
@@ -3558,7 +3663,7 @@ async function connect(opts){
   }catch(e){
     client = null; syncState = 'off'; renderSyncDot();
     const msg = /relation|does not exist|42P01/i.test(e.message||'')
-      ? '테이블이 없어요 · SQL Editor에서 supabase_schema.sql을 먼저 실행해 주세요'
+      ? '테이블이 없어요 · 위 “① Supabase SQL”을 SQL 복사해 SQL Editor에서 Run 해 주세요'
       : (/Invalid API key|JWT|401/i.test(e.message||'') ? 'anon key가 맞지 않아요'
       : (/Failed to fetch|NetworkError|ERR_NAME|fetch/i.test(e.message||'') ? '연결이 안 돼요 · URL과 인터넷을 다시 확인해 주세요'
       : (e.message || '연결 실패')));
@@ -3581,6 +3686,7 @@ function disconnect(){
   if(channel && client){ client.removeChannel(channel); channel = null; }
   client = null; syncState = 'off'; renderSyncDot();
   settings = { url:'', key:'' }; saveSettings();
+  const co = document.getElementById('sCodeOut'); if(co){ co.value = ''; co.hidden = true; }
   setStateText('연결을 끊었어요 · 이 폰에만 저장 중','');
 }
 
@@ -3590,9 +3696,19 @@ function setStateText(msg, kind){
   el.textContent = msg;
 }
 
+function sqlText(){
+  const el = document.getElementById('mosaengSqlSrc');
+  return el ? String(el.textContent || '').replace(/^\n+/, '').replace(/\s+$/, '') : '';
+}
 function openSettings(){
   document.getElementById('sUrl').value = settings.url || '';
   document.getElementById('sKey').value = settings.key || '';
+  const sq = document.getElementById('sSql');
+  if(sq) sq.value = sqlText();
+  const co = document.getElementById('sCodeOut');
+  if(co && !co.value) co.hidden = true;
+  const pull = document.getElementById('sPull');
+  if(pull) pull.hidden = (syncState === 'off');
   if(syncState === 'on'){
     setStateText('연결됨 · 실시간 동기화 중','ok');
   }else if(syncState === 'err'){
@@ -3610,25 +3726,92 @@ document.getElementById('sConnect').addEventListener('click', ()=>{
 });
 document.getElementById('sDisconnect').addEventListener('click', disconnect);
 
+document.getElementById('sCopySql').addEventListener('click', ()=>{
+  const sql = sqlText();
+  if(!sql){ toast('SQL을 읽지 못했어요 · 새로고침 후 다시 시도해 주세요'); return; }
+  copyWithToast(sql, 'SQL을 복사했어요 📋 Supabase SQL Editor에 붙여넣고 Run');
+});
+
+/* 연결 중일 때 클라우드에서 즉시 다시 받아오기 */
+async function pullFromCloud(){
+  if(!client || syncState === 'off'){ setStateText('먼저 연결해 주세요','warn'); return; }
+  setStateText('클라우드에서 받는 중…','warn');
+  try{
+    const { data, error } = await withTimeout(client.from(TABLE).select('*'), 10000);
+    if(error) throw error;
+    mergeRemote(data || []);
+    /* 이 폰에만 있던 콘티는 클라우드로 올려 양쪽을 맞춤 */
+    const remoteIds = new Set((data||[]).map(r=>r.id));
+    for(const it of items.filter(i=>!remoteIds.has(i.id))){
+      const row = itemToRow(it); if(!castColumnOk) delete row.cast;
+      await pushRow(row);
+    }
+    syncState = 'on'; renderSyncDot();
+    setStateText(`클라우드에서 받았어요 · 콘티 ${(data||[]).length}편`,'ok');
+    toast('클라우드에서 다시 받았어요 ☁️');
+  }catch(e){
+    syncState = 'err'; renderSyncDot();
+    setStateText('받지 못했어요 · ' + (e.message || '네트워크를 확인해 주세요'),'err');
+  }
+}
+document.getElementById('sPull').addEventListener('click', pullFromCloud);
+
+/* ---------- 공유 코드 (MOSAENG1: · WEDDING1:check · RECIPE1:냉장고북 모두 허용) ---------- */
+function parseShareCode(raw){
+  const txt = String(raw == null ? '' : raw);
+  if(!txt.trim()) return null;
+  const cands = [];
+  /* 1) 앞에 붙은 꼬리표(MOSAENG1:·WEDDING1:·RECIPE1:·CHECK1: 등)를 떼고 통째로 */
+  cands.push(txt.replace(/^\uFEFF/, '').trim()
+    .replace(/^[A-Za-z][A-Za-z0-9_-]{0,15}\d*\s*:\s*/, '')
+    .replace(/[\s"'`]+/g, ''));
+  /* 2) 카톡처럼 설명이 섞여 있어도 코드 덩어리만 골라내기 */
+  (txt.match(/[A-Za-z0-9+/=_-]{32,}/g) || []).forEach(t=>cands.push(t));
+  for(const c of cands){
+    if(!c || c.length < 20) continue;
+    const b = c.replace(/-/g,'+').replace(/_/g,'/');
+    const pad = b + '='.repeat((4 - b.length % 4) % 4);
+    let obj = null;
+    try{
+      const s = atob(pad);
+      let json = s;
+      try{ json = decodeURIComponent(escape(s)); }catch(e){}
+      obj = JSON.parse(json);
+    }catch(e){ continue; }
+    if(!obj || typeof obj !== 'object') continue;
+    const u = String(obj.u || obj.url || obj.supabaseUrl || obj.supabase_url || '').trim().replace(/\/+$/,'');
+    const k = String(obj.k || obj.key || obj.anonKey || obj.anon_key || '').trim();
+    if(!/^https?:\/\//i.test(u) || !k) continue;
+    return { u, k };
+  }
+  return null;
+}
 document.getElementById('sCopyCode').addEventListener('click', ()=>{
   const u = document.getElementById('sUrl').value.trim(), k = document.getElementById('sKey').value.trim();
   if(!u || !k){ toast('URL과 anon key를 먼저 입력해 주세요'); return; }
   const code = 'MOSAENG1:' + btoa(unescape(encodeURIComponent(JSON.stringify({u,k}))));
-  copyText(code);
+  const out = document.getElementById('sCodeOut');
+  if(out){ out.value = code; out.hidden = false; out.focus(); out.select(); }
+  copyWithToast(code, '공유 코드를 복사했어요 📋 생강 폰에서 “코드로 연결”');
 });
 document.getElementById('sPasteCode').addEventListener('click', async ()=>{
   let txt = '';
   try{ txt = await navigator.clipboard.readText(); }catch(e){}
-  if(!txt){ txt = prompt('설정 코드를 붙여넣어 주세요') || ''; }
-  try{
-    const body = txt.trim().replace(/^MOSAENG1:/,'');
-    const { u, k } = JSON.parse(decodeURIComponent(escape(atob(body))));
-    if(!u || !k) throw new Error('bad');
-    document.getElementById('sUrl').value = u;
-    document.getElementById('sKey').value = k;
-    settings.url = u; settings.key = k;
-    connect();
-  }catch(e){ toast('설정 코드가 올바르지 않아요'); }
+  if(!txt || !txt.trim()){
+    txt = prompt('공유 코드를 붙여넣어 주세요 (MOSAENG1: · WEDDING1: · RECIPE1: 모두 돼요)') || '';
+  }
+  if(!txt.trim()){ toast('공유 코드를 붙여넣지 않았어요'); return; }
+  const parsed = parseShareCode(txt);
+  if(!parsed){
+    setStateText('공유 코드가 올바르지 않아요 · 코드를 통째로 복사했는지 확인해 주세요','err');
+    toast('공유 코드가 올바르지 않아요');
+    return;
+  }
+  document.getElementById('sUrl').value = parsed.u;
+  document.getElementById('sKey').value = parsed.k;
+  setStateText('코드를 읽었어요 · 연결하는 중…','warn');
+  toast('공유 코드를 읽었어요 · 연결하는 중…');
+  connect({ url: parsed.u, key: parsed.k });
 });
 
 /* ---------- backup ---------- */
