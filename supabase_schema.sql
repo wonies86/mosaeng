@@ -49,6 +49,9 @@ create trigger mosaeng_touch
 -- ---------------------------------------------------------
 alter table public.mosaeng_contis enable row level security;
 
+grant all on table public.mosaeng_contis to anon, authenticated, service_role;
+grant usage on schema public to anon, authenticated;
+
 drop policy if exists "mosaeng all for anon" on public.mosaeng_contis;
 create policy "mosaeng all for anon"
   on public.mosaeng_contis
