@@ -3706,7 +3706,7 @@ function openSettings(){
   const sq = document.getElementById('sSql');
   if(sq) sq.value = sqlText();
   const co = document.getElementById('sCodeOut');
-  if(co && !co.value) co.hidden = true;
+  if(co){ co.value = ''; co.hidden = true; }
   const pull = document.getElementById('sPull');
   if(pull) pull.hidden = (syncState === 'off');
   if(syncState === 'on'){
