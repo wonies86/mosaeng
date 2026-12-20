@@ -2,7 +2,7 @@
    - 같은 출처(앱 화면·아이콘·아바타)만 캐시
    - HTML은 네트워크 우선(새 기능이 새로고침 한 번에 바로 반영), 오프라인일 때만 캐시
    - 나머지 파일은 캐시 우선 + 뒤에서 조용히 갱신 */
-const CACHE = 'mosaeng-conti-v2';
+const CACHE = 'mosaeng-conti-v3';
 const CORE = [
   './',
   './index.html',
