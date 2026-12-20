@@ -1,14 +1,18 @@
 {
+  "id": "./",
   "name": "모생일기 · 콘티 노트",
   "short_name": "모생일기",
-  "description": "모생일기 콘티 노트",
+  "description": "모과 & 생강의 인스타툰 콘티 노트",
   "lang": "ko",
   "dir": "ltr",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait",
   "background_color": "#FBF7F0",
   "theme_color": "#FBF7F0",
+  "categories": ["productivity", "lifestyle"],
   "icons": [
     {
       "src": "assets/icon-192.png",

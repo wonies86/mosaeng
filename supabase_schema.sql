@@ -8,7 +8,7 @@ create table if not exists public.mosaeng_contis (
   id          uuid primary key,
   title       text        not null default '',
   author      text        not null default '모과',      -- 모과 | 생강 | 함께
-  "cast"      text[]      not null default '{}',         -- 등장인물: 모과 | 생강 | 자두 | 대추 | 한라봉 | 멜론 | 적포도 | 능금 | 청포도 | 콩이
+  "cast"      text[]      not null default '{}',         -- 등장인물: 모과 | 생강 | 자두 | 대추 | 한라봉 | 멜론 | 적포도 | 능금 | 청포도 | 유자 | 거봉 | 황도 | 살구 | 콩이
   category    text        not null default 'wedding',   -- wedding | daily | trip | diet
   status      text        not null default 'idea',      -- idea | conti | making | done
   cuts        jsonb       not null default '["","","",""]'::jsonb,  -- 컷 배열 (4칸 기본, 9컷까지 늘어남)
@@ -23,6 +23,12 @@ create table if not exists public.mosaeng_contis (
 -- 이 줄을 실행하지 않으면 앱은 cast 없이 저장을 계속합니다(둘 다 정상 동작).
 alter table public.mosaeng_contis
   add column if not exists "cast" text[] not null default '{}';
+
+-- EP 번호 · 발행일 (2026-12-20 추가 · 이미 테이블이 있어도 이 두 줄을 한 번 실행하면 동기화돼요)
+alter table public.mosaeng_contis
+  add column if not exists ep text not null default '';
+alter table public.mosaeng_contis
+  add column if not exists pub_date text not null default '';
 
 -- 최근 수정순 조회용
 create index if not exists mosaeng_contis_updated_idx
