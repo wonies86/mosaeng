@@ -747,13 +747,13 @@ code{background:#F3E9DB;border-radius:5px;padding:1px 5px;font-size:11px;font-fa
 }
 .cut-flag:active,.cut-toggle:active{transform:scale(.96)}
 .cut-flag[aria-pressed="true"][data-flag="motion"]{background:#ECE6FA;border-color:#C9BBEA;color:#5F4B8B}
-.cut-flag[aria-pressed="true"][data-flag="real"]{background:#E3F0F5;border-color:#B7D8E4;color:#3E6B7A}
 .cut-toggle{border-style:dashed;border-color:var(--quince-line);color:var(--ginger-deep);background:#FFFCF6}
 .cut-toggle[aria-expanded="true"]{background:var(--quince-soft);border-style:solid}
 .cut-panel{margin-top:7px;background:#FFFDF8;border:1px solid var(--line);border-radius:12px;padding:9px 9px 10px}
 .chip-group{display:flex;align-items:flex-start;gap:6px;margin-top:7px}
 .chip-group:first-child{margin-top:0}
-.chip-group .glb{flex:0 0 40px;font-size:10px;font-weight:700;color:var(--ink-soft);line-height:27px;letter-spacing:-.2px}
+.chip-group .glb{flex:0 0 48px;font-size:9.5px;font-weight:700;color:var(--ink-soft);line-height:27px;letter-spacing:-.3px}
+.fx-note{margin:8px 0 0;font-size:9.5px;color:#B3A492;line-height:1.45;letter-spacing:-.2px}
 .qchips{display:flex;flex-wrap:wrap;gap:5px;flex:1;min-width:0}
 .qchip{
   display:inline-flex;align-items:center;height:27px;padding:0 9px;border-radius:999px;
@@ -763,13 +763,6 @@ code{background:#F3E9DB;border-radius:5px;padding:1px 5px;font-size:11px;font-fa
 .qchip:active{transform:scale(.96)}
 .qchip.on{background:var(--ginger);border-color:var(--ginger);color:#FFF8EE;font-weight:700}
 .chip-acts{display:flex;align-items:center;gap:6px;margin-top:9px}
-.chip-acts .hint{flex:1;font-size:10px;color:#B3A492;line-height:1.4}
-.qinsert{
-  height:31px;padding:0 12px;border-radius:10px;background:linear-gradient(180deg,#C4936A,#B5845A);
-  color:#FFF9F1;font-size:11.5px;font-weight:700;box-shadow:0 3px 8px rgba(138,98,64,.22);
-}
-.qinsert:disabled{opacity:.45;pointer-events:none}
-.qinsert:active{transform:scale(.97)}
 .dlg-list{margin-top:2px}
 .dlg-row{display:flex;align-items:center;gap:4px;margin-top:5px}
 .dlg-row:first-child{margin-top:0}
@@ -802,7 +795,8 @@ code{background:#F3E9DB;border-radius:5px;padding:1px 5px;font-size:11px;font-fa
 .d-cut-flags{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:5px}
 .d-flag{display:inline-flex;align-items:center;border-radius:999px;padding:1px 7px;font-size:10px;font-weight:700;letter-spacing:-.2px}
 .d-flag.motion{background:#ECE6FA;color:#5F4B8B}
-.d-flag.real{background:#E3F0F5;color:#3E6B7A}
+.d-flag.place{background:#E8F3E2;color:#4E7A3E}
+.d-flag.fx{background:#FFF1DC;color:#9A6A2A}
 .d-dialog{margin-top:6px;padding-top:6px;border-top:1px dashed var(--line);display:grid;gap:4px}
 .d-dlg{display:flex;align-items:baseline;gap:5px;font-size:12.5px;line-height:1.5;color:#57483A}
 .d-dlg .no{flex:0 0 auto;font-weight:700;color:var(--ginger-deep)}
@@ -832,34 +826,19 @@ code{background:#F3E9DB;border-radius:5px;padding:1px 5px;font-size:11px;font-fa
 .mask-row .mask-del{width:30px;height:30px;border-radius:9px;background:#F7EFE4;color:#B4563F;font-size:11px;flex:0 0 30px}
 .mask-empty{font-size:10.5px;color:#B3A492;margin:0;line-height:1.5}
 
-/* ---------- v3: 속마음 · 컷 순서/복제 · 실사 사진 · 카톡 텍스트 ---------- */
+/* ---------- v3: 속마음 · 컷 순서/복제 · 카톡 텍스트 ---------- */
 .cut-inner-row{display:flex;align-items:center;gap:6px;margin-top:6px;padding:4px 8px;border:1px dashed #E8DCC8;border-radius:10px;background:#FFFDF8}
 .cut-inner-row .ci-ico{font-size:12px;flex:0 0 auto;line-height:1}
-.cut-inner-in{flex:1;min-width:0;height:28px;border:0;background:transparent;outline:none;font-size:11.5px;color:#6B5A48;letter-spacing:-.2px;padding:0}
-.cut-inner-in::placeholder{color:#C3B5A5;font-size:11px}
+.cut-inner-in,.cut-place-in{flex:1;min-width:0;height:28px;border:0;background:transparent;outline:none;font-size:11.5px;color:#6B5A48;letter-spacing:-.2px;padding:0}
+.cut-inner-in::placeholder,.cut-place-in::placeholder{color:#C3B5A5;font-size:11px}
+.cut-place-row{border-color:#DCE8D4;background:#FBFDF9}
 .cut-inner-row:focus-within{border-color:var(--quince);box-shadow:0 0 0 2px rgba(244,201,93,.16);background:#FFFDF8}
 .cut-ops{display:inline-flex;gap:3px;align-items:center;margin-right:1px}
 .cut-op{height:27px;padding:0 7px;border-radius:8px;border:1px solid var(--line);background:#F7EFE4;color:var(--ginger-deep);font-size:10.5px;font-weight:700;letter-spacing:-.2px;display:inline-flex;align-items:center;gap:2px;white-space:nowrap}
 .cut-op:active{transform:scale(.95);background:var(--quince-soft)}
 .cut-op[disabled]{opacity:.32;pointer-events:none}
 .cut-op.dup{padding:0 8px}
-.cut-photo{margin-top:7px;background:#F7FBFD;border:1px solid #D9E8EF;border-radius:12px;padding:7px 8px}
-.cut-photo[hidden]{display:none}
-.cp-line{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-.cp-add{height:28px;padding:0 9px;border-radius:9px;border:1px dashed #B7D8E4;background:#FFFDF8;color:#3E6B7A;font-size:10.5px;font-weight:700;letter-spacing:-.2px;white-space:nowrap}
-.cp-add:active{transform:scale(.96);background:#E3F0F5}
-.cp-thumb{position:relative;display:inline-block;flex:0 0 auto;line-height:0}
-.cp-thumb img{width:54px;height:54px;object-fit:cover;border-radius:9px;border:1px solid #B7D8E4;background:#F2EADD;display:block}
-.cp-del{position:absolute;right:-5px;top:-5px;width:20px;height:20px;border-radius:50%;background:#4A3B2E;color:#FFF8EE;font-size:9px;line-height:1;display:grid;place-items:center;box-shadow:0 1px 3px rgba(74,59,46,.3)}
-.cp-del:active{transform:scale(.9)}
-.cp-styles{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
-.cp-style{height:26px;padding:0 7px;border-radius:999px;border:1px solid #CFE2EB;background:#FFFDF8;color:#4E7484;font-size:10px;font-weight:700;letter-spacing:-.3px;white-space:nowrap}
-.cp-style:active{transform:scale(.96)}
-.cp-style.on{background:#3E6B7A;border-color:#3E6B7A;color:#FFF8EE}
-.cp-note{display:block;margin-top:5px;font-size:9.5px;color:#7E9AA6;letter-spacing:-.2px;line-height:1.45}
 .d-inner{margin-top:5px;font-size:12px;line-height:1.5;color:#6A5A86;background:#F4F0FA;border:1px dashed #D6CBEA;border-radius:9px;padding:4px 8px;white-space:pre-wrap;word-break:break-word}
-.d-photo{display:block;width:100%;max-width:180px;border-radius:10px;border:1px solid var(--line);margin:0 0 6px;background:#F2EADD}
-.d-flag.photo{background:#F4F0FA;color:#6A5A86}
 .rlo-thumbs{margin-top:9px}
 </style>
 </head>
@@ -1078,9 +1057,8 @@ code{background:#F3E9DB;border-radius:5px;padding:1px 5px;font-size:11px;font-fa
     </div>
 
     <div class="field">
-      <div class="flabel"><b>컷별 글콘티</b><span class="hint">상황·대사·💭속마음·▲▼/복제 · ＋로 컷 추가</span></div>
+      <div class="flabel"><b>컷별 글콘티</b><span class="hint">장소·대사·💭속마음·🎬연출 · ▲▼/복제 · ＋로 컷 추가</span></div>
       <div class="cuts" id="fCuts"></div>
-      <input type="file" id="cutPhotoFile" accept="image/*" hidden>
     </div>
 
     <div class="field">
@@ -1207,7 +1185,7 @@ code{background:#F3E9DB;border-radius:5px;padding:1px 5px;font-size:11px;font-fa
 
     <div class="set-card">
       <h3>📖 이렇게 써요</h3>
-      <p class="desc" style="margin-bottom:4px">· 떠오를 때 <b>새 글콘티</b>로 컷을 후다닥 적기 (칸이 모자라면 <b>＋ 컷 추가</b>)<br>· 인스타에 올린 편은 목록 카드의 <b>✅ 완료</b> 한 번으로 발행완료 (다시 누르면 되돌리기)<br>· 상세 화면에서는 4단계(💡 → ✏️ → 🎨 → ✅) 중 아무거나 바로 선택<br>· 컷 카드의 <b>🎬 AI 모션 / 📷 실사</b>를 켜두면 제작 요청에 자동으로 붙어요<br>· <b>🏷 장소·상황 칩</b>과 <b>💬 대사 순서</b>로 컷 설명을 한 번에 채워요<br>· <b>📋 피 사원에게 제작 요청 복사</b> → 실명은 🛡️ 사전으로 자동 치환돼요<br>· <b>🪄 11컷으로 펼치기</b>로 짧은 썰을 11컷 틀로 바로 잡아요<br>· 카드 왼쪽 색 띠가 진행 상태를 알려줘요</p>
+      <p class="desc" style="margin-bottom:4px">· 떠오를 때 <b>새 글콘티</b>로 컷을 후다닥 적기 (칸이 모자라면 <b>＋ 컷 추가</b>)<br>· 인스타에 올린 편은 목록 카드의 <b>✅ 완료</b> 한 번으로 발행완료 (다시 누르면 되돌리기)<br>· 상세 화면에서는 4단계(💡 → ✏️ → 🎨 → ✅) 중 아무거나 바로 선택<br>· 컷 카드의 <b>📍 장소</b>에 배경을 적어두면 제작 요청에 그대로 붙어요 (비워둬도 OK)<br>· <b>🎬 AI 모션</b>은 켜두면, <b>🎬 연출</b>은 눌러서 바로 [연출: …] 로 컷에 붙어요<br>· <b>💬 대사 순서</b>로 여러 대사도 위→아래 순서대로 채워요<br>· <b>📋 피 사원에게 제작 요청 복사</b> → 실명은 🛡️ 사전으로 자동 치환돼요<br>· <b>🪄 11컷으로 펼치기</b>로 짧은 썰을 11컷 틀로 바로 잡아요<br>· 카드 왼쪽 색 띠가 진행 상태를 알려줘요</p>
     </div>
   </div>
   <div class="sheet-foot">
@@ -1581,30 +1559,27 @@ const uid = () => (crypto.randomUUID ? crypto.randomUUID()
 
 const esc = s => String(s??'').replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
 
-/* ---------- 컷 문자열 구조 (🎬 AI 모션 · 📷 실사 플래그 + ①→② 대사 순서) ----------
+/* ---------- 컷 문자열 구조 (🎬 AI 모션 플래그 + ①→② 대사 순서) ----------
    cuts는 예전처럼 문자열 배열 그대로 유지해서 Supabase·기존 데이터와 호환된다. */
 const CIRCLED = ['①','②','③','④','⑤','⑥','⑦','⑧','⑨','⑩','⑪','⑫'];
 const CUT_TAG_MOTION = '[AI모션]';
-const CUT_TAG_REAL = '[실사첨부]';
-/* 📷 실사 사진 연출 스타일 태그 — 제작 요청 복사에도 그대로 들어간다 */
-const PHOTO_STYLES = {
-  sticker: { key:'sticker', tag:'[스티커형(음식 강조)]', short:'스티커형(음식 강조)', label:'🏷️ 스티커형(음식 강조)' },
-  bg:      { key:'bg',      tag:'[배경형(장소 어우러짐)]', short:'배경형(장소 어우러짐)', label:'🎨 배경형(장소 어우러짐)' }
-};
 const DIALOG_LINE_RE = /^\s*([①②③④⑤⑥⑦⑧⑨⑩⑪⑫])\s*([^:：\n]{1,12}?)\s*[:：]\s*(.*)$/;
 /* 💭 속마음/내레이션 전용 줄 — '💭 속마음/내레이션: …' 또는 '[속마음/내레이션: …]' */
 const INNER_TAG_TEXT = '💭 속마음/내레이션:';
 const INNER_LINE_RE = /^\s*(?:💭\s*)?\[?\s*속마음\s*(?:\/\s*내레이션)?\s*[:：]\s*(.*?)\s*\]?\s*$/;
 function parseCutRaw(raw){
   let s = String(raw == null ? '' : raw).replace(/\r\n?/g, '\n');
-  const meta = { motion:false, real:false, photoStyle:'', desc:'', dialog:[], inner:'' };
+  const meta = { motion:false, place:'', fx:[], desc:'', dialog:[], inner:'' };
   let m;
+  /* 앞머리 태그 — 예전 저장본의 [실사첨부]·[스티커형…]·[배경형…] 도 읽어서 조용히 걷어낸다(호환) */
   while((m = s.match(/^\s*\[(AI모션|실사첨부|스티커형(?:\(음식 강조\))?|배경형(?:\(장소 어우러짐\))?)\]\s*/))){
     if(m[1] === 'AI모션') meta.motion = true;
-    else if(m[1] === '실사첨부') meta.real = true;
-    else if(m[1].indexOf('스티커형') === 0){ meta.photoStyle = 'sticker'; meta.real = true; }
-    else if(m[1].indexOf('배경형') === 0){ meta.photoStyle = 'bg'; meta.real = true; }
     s = s.slice(m[0].length);
+  }
+  let pm;
+  while((pm = s.match(/^\s*\[장소\s*[:：]\s*([^\]]*)\]\s*/))){
+    if(!meta.place) meta.place = String(pm[1] || '').replace(/\s+/g, ' ').trim();
+    s = s.slice(pm[0].length);
   }
   const lines = s.split('\n');
   const dialogReversed = [];
@@ -1625,6 +1600,28 @@ function parseCutRaw(raw){
     }
   }
   let desc = lines.join('\n').replace(/^\s+|\s+$/g, '');
+  /* [연출: A, B] — 연출 칩으로 붙인 태그는 문장 속에 있어도 뽑아 둔다 */
+  desc = desc.replace(/\s*\[연출\s*[:：]\s*([^\]]*)\]/g, (mm, tx)=>{
+    String(tx || '').split(/[,，]/).forEach(x=>{
+      const v = String(x || '').trim();
+      if(v && meta.fx.indexOf(v) < 0) meta.fx.push(v);
+    });
+    return '';
+  });
+  /* 예전 칩 태그 [장소: 안방 | 상황: 동공지진] 도 장소·연출로 살려서 옮긴다 */
+  const legacyRest = [];
+  desc = desc.replace(/\[장소\s*[:：]\s*([^|\]]*?)\s*(?:\|\s*상황\s*[:：]\s*([^\]]*))?\]/g, (mm, pl, st)=>{
+    const p = String(pl || '').trim();
+    if(p && !meta.place) meta.place = p;
+    String(st || '').split(/[·,，]/).forEach(tok=>{
+      const v = String(tok || '').trim();
+      if(!v) return;
+      const hit = FX_ALL.find(x => x === v || x.endsWith(' ' + v));
+      if(hit){ if(meta.fx.indexOf(hit) < 0) meta.fx.push(hit); }
+      else legacyRest.push(v);
+    });
+    return '';
+  });
   /* 같은 줄 뒤에 [속마음/내레이션: …] / 💭 속마음/내레이션: … 로 붙은 형태도 분리 */
   desc = desc.replace(/\[속마음\s*\/\s*내레이션\s*[:：]\s*([^\]]*)\]/g, (mm, tx)=>{
     if(!meta.inner) meta.inner = String(tx || '').trim();
@@ -1633,15 +1630,27 @@ function parseCutRaw(raw){
     if(!meta.inner) meta.inner = String(tx || '').trim();
     return '';
   }).replace(/[ \t]{2,}/g, ' ').replace(/\s+$/, '');
+  if(legacyRest.length) desc = (desc ? desc + ' ' : '') + '상황: ' + legacyRest.join('·');
   meta.desc = desc;
   return meta;
 }
-function serializeCut(meta){
+/* 앞머리 태그([AI모션] [장소: …]) */
+function cutHeadTags(m){
   const tags = [];
-  if(meta.motion) tags.push(CUT_TAG_MOTION);
-  if(meta.real) tags.push(CUT_TAG_REAL);
-  if(meta.photoStyle && PHOTO_STYLES[meta.photoStyle]) tags.push(PHOTO_STYLES[meta.photoStyle].tag);
+  if(m.motion) tags.push(CUT_TAG_MOTION);
+  const place = String(m.place || '').replace(/\s+/g, ' ').trim();
+  if(place) tags.push(`[장소: ${place}]`);
+  return tags;
+}
+function cutFxText(m){
+  const fx = (Array.isArray(m.fx) ? m.fx : []).map(x=>String(x || '').trim()).filter(Boolean);
+  return fx.length ? `[연출: ${fx.join(', ')}]` : '';
+}
+function serializeCut(meta){
+  const tags = cutHeadTags(meta);
   let out = (tags.length ? tags.join(' ') + ' ' : '') + String(meta.desc || '').replace(/\s+$/, '');
+  const fxTag = cutFxText(meta);
+  if(fxTag) out += (out ? ' ' : '') + fxTag;
   const inner = String(meta.inner || '').replace(/\s+/g, ' ').trim();
   if(inner) out += (out.trim() ? '\n' : '') + INNER_TAG_TEXT + ' ' + inner;
   const rows = (meta.dialog || []).filter(r => String(r.who || '').trim() || String(r.tx || '').trim());
@@ -1654,11 +1663,10 @@ function serializeCut(meta){
 /* 제작 요청 복사용 — 속마음/내레이션 줄을 [속마음/내레이션: …] 로 */
 function cutForCopy(raw){
   const m = parseCutRaw(raw);
-  const tags = [];
-  if(m.motion) tags.push(CUT_TAG_MOTION);
-  if(m.real) tags.push(CUT_TAG_REAL);
-  if(m.photoStyle && PHOTO_STYLES[m.photoStyle]) tags.push(PHOTO_STYLES[m.photoStyle].tag);
+  const tags = cutHeadTags(m);
   let out = (tags.length ? tags.join(' ') + ' ' : '') + String(m.desc || '').replace(/\s+$/, '');
+  const fxTag = cutFxText(m);
+  if(fxTag) out += (out ? ' ' : '') + fxTag;
   if(m.inner) out += (out.trim() ? '\n' : '') + `[속마음/내레이션: ${m.inner}]`;
   const rows = m.dialog.filter(r => String(r.who || '').trim() || String(r.tx || '').trim());
   if(rows.length){
@@ -1670,22 +1678,38 @@ function cutForCopy(raw){
 function cutPlainText(raw){
   const m = parseCutRaw(raw);
   const d = m.dialog.map(r => `${r.who}: ${r.tx}`).join(' / ');
-  return [m.desc, m.inner ? '속마음: ' + m.inner : '', d].filter(Boolean).join(' / ');
+  return [m.place ? `📍 ${m.place}` : '', m.desc, m.fx.length ? '🎬 ' + m.fx.join(', ') : '', m.inner ? '속마음: ' + m.inner : '', d].filter(Boolean).join(' / ');
 }
 function cutFlagList(cuts){
-  const motion = [], real = [], styles = [];
+  const motion = [], places = [], fx = [];
   (cuts || []).forEach((c, i) => {
     const m = parseCutRaw(c);
     if(m.motion) motion.push(i + 1);
-    if(m.real) real.push(i + 1);
-    if(m.photoStyle && PHOTO_STYLES[m.photoStyle]) styles.push({ i:i + 1, key:m.photoStyle, short: PHOTO_STYLES[m.photoStyle].short });
+    if(m.place) places.push({ i:i + 1, place:m.place });
+    if(m.fx.length) fx.push({ i:i + 1, fx:m.fx.slice() });
   });
-  return { motion, real, styles };
+  return { motion, places, fx };
 }
-const CUE_CHIPS = [
-  { key:'place', label:'장소', items:['안방','거실 파랑러그','파우더룸','카톡방','차 안','식당','카페'] },
-  { key:'situ',  label:'상황', items:['마주앉기','나란히 걷기','부부 짝','클로즈업','동공지진','식은땀','하트 뿜뿜','꼬르륵','팩폭 번개'] }
+/* 🎬 연출 칩 — 44가지 · 4그룹. 칸을 누르면 즉시 [연출: …] 에 붙거나 빠진다 */
+const FX_GROUPS = [
+  { key:'motion', label:'모션·구도', items:[
+    '🔍 줌인(표정강조)','🔎 줌아웃(전체풍경)','👥 나란히/단체','👀 몰래/눈치','🐢 슬로우',
+    '⚡ 빠른 전개','🔄 등돌림/외면','🫂 포옹/다독임','🏃 도망/후다닥','🎯 1인칭 시점'
+  ]},
+  { key:'emotion', label:'감정·표정', items:[
+    '😱 동공지진','💦 식은땀','⚡ 집중선/충격','💖 하트 뿜뿜','😤 뾰루퉁/체념','☁️ 멍/멘붕',
+    '🥹 감동/울컥','🤣 박장대소','😒 썩소/어이없음','😈 장난기/흑심','😳 얼굴 빨개짐','🥶 싸늘/정적'
+  ]},
+  { key:'daily', label:'먹방·일상', items:[
+    '🔥 지글지글/김','🤤 군침/꿀맛','💤 꿀잠/코골이','💨 헐레벌떡','✨ 반짝/자랑',
+    '🫩 기진맥진','🛍️ 쇼핑/탕진','💸 지갑 털림','🧹 집안일/청소','🚗 드라이브/이동'
+  ]},
+  { key:'screen', label:'화면·특수', items:[
+    '💬 카톡 컷','🔊 효과음 크게','🖤 흑백/회상','📢 릴스 큰자막','🔄 분위기 반전','🎞️ 2분할 컷',
+    '📱 폰·영수증 화면','🌫️ 아련/몽환 필터','⚠️ 긴급/경고 띠','🎬 영화 레터박스','📺 뉴스 속보풍','⏳ 시간 경과'
+  ]}
 ];
+const FX_ALL = FX_GROUPS.reduce((a, g)=> a.concat(g.items), []);
 function normEp(v){
   const s = String(v == null ? '' : v).trim();
   if(!s) return '';
@@ -1920,25 +1944,7 @@ function persist(){
 function saveSettings(){
   try{ localStorage.setItem(LS_SET, JSON.stringify(settings)); }catch(e){}
 }
-/* ---------- 📷 컷별 실사 사진 미리보기 — 기기 로컬 전용 ----------
-   절대 Supabase·GitHub·외부 서버로 보내지 않고, items·JSON 내보내기에도 넣지 않는다. */
-const LS_PHOTOS = 'mosaeng.cutPhotos.v1';
-let localPhotos = {};   /* { [itemId]: [dataUrl|null, ...] } */
-function loadLocalPhotos(){
-  try{
-    const raw = localStorage.getItem(LS_PHOTOS);
-    const o = raw ? JSON.parse(raw) : {};
-    localPhotos = (o && typeof o === 'object' && !Array.isArray(o)) ? o : {};
-  }catch(e){ localPhotos = {}; }
-}
-function saveLocalPhotos(){
-  try{ localStorage.setItem(LS_PHOTOS, JSON.stringify(localPhotos)); return true; }
-  catch(e){ toast('기기 저장 공간이 부족해 사진을 저장하지 못했어요 😢'); return false; }
-}
-function photosOfItem(id){
-  const arr = id && Array.isArray(localPhotos[id]) ? localPhotos[id] : [];
-  return arr.slice();
-}
+/* ---------- 컷별 사진 미리보기는 없앰 (기기 로컬 저장값은 건드리지 않음) ---------- */
 
 /* ---------- seed ---------- */
 function seed(){
@@ -2258,7 +2264,7 @@ const F = {
   ep: () => document.getElementById('fEp'),
   pubDate: () => document.getElementById('fPubDate')
 };
-let form = { author:'모과', category:'wedding', status:'idea', cuts:['','','',''], cast:[], cutMeta:[], cutPhotos:[] };
+let form = { author:'모과', category:'wedding', status:'idea', cuts:['','','',''], cast:[], cutMeta:[] };
 /* form.cast가 비어 있으면 작성자 기준으로 자동 */
 function effectiveCast(){
   const explicit = (Array.isArray(form.cast) ? form.cast : []).filter(n=>charOf(n));
@@ -2318,35 +2324,25 @@ function syncCutsFromDom(){
   });
   return (form.cuts || []).map(c => String(c || '').trim());
 }
-function insertChipsIntoCut(i, sel){
+function syncFxButton(i){
   const m = form.cutMeta[i]; if(!m) return;
-  const places = sel.filter(x=>x.group==='place').map(x=>x.text);
-  const situs = sel.filter(x=>x.group==='situ').map(x=>x.text);
-  const parts = [];
-  if(places.length) parts.push(`장소: ${places.join('·')}`);
-  if(situs.length) parts.push(`상황: ${situs.join('·')}`);
-  if(!parts.length) return;
-  const tag = `[${parts.join(' | ')}]`;
-  m.desc = (m.desc ? m.desc.replace(/\s+$/,'') + ' ' : '') + tag;
-  form.cuts[i] = serializeCut(m);
-  const ta = document.querySelector(`#fCuts textarea[data-cut="${i}"]`);
-  if(ta){ ta.value = m.desc; autosize(ta); }
-  paintEditorSensitive();
-  toast('장소·상황 칩을 컷에 넣었어요 🏷');
+  const tog = document.querySelector(`#fCuts .cut-toggle[data-open="fx"][data-i="${i}"]`);
+  if(tog) tog.textContent = `🎬 연출${m.fx.length ? ' ' + m.fx.length : ''}`;
 }
 function buildCutFields(count){
   const n = Math.max(4, count || 4);
   form.cuts = Array.from({length:n}, (_, i)=> form.cuts[i] || '');
   const parsed = Array.from({length:n}, (_,i)=> parseCutRaw(form.cuts[i] || ''));
   form.cutMeta = parsed;
-  if(!Array.isArray(form.cutPhotos)) form.cutPhotos = [];
-  while(form.cutPhotos.length < n) form.cutPhotos.push(null);
-  form.cutPhotos.length = n;
   document.getElementById('fCuts').innerHTML = parsed.map((m,i)=>`
     <div class="cutrow" data-i="${i}">
       <div class="cut-main">
         <span class="cutno">${i+1}컷</span>
         <textarea data-cut="${i}" rows="2" placeholder="${cutPlaceholder(i, n)}">${esc(m.desc)}</textarea>
+      </div>
+      <div class="cut-inner-row cut-place-row">
+        <span class="ci-ico" aria-hidden="true">📍</span>
+        <input type="text" class="cut-place-in" data-place="${i}" value="${esc(m.place || '')}" placeholder="📍 장소 (예: 시골집 거실, 안방, 차 안 — 비워둬도 됨)" maxlength="60" autocomplete="off" spellcheck="false" aria-label="${i+1}컷 장소">
       </div>
       <div class="cut-inner-row">
         <span class="ci-ico" aria-hidden="true">💭</span>
@@ -2359,21 +2355,16 @@ function buildCutFields(count){
           <button type="button" class="cut-op dup" data-cut-act="dup" data-i="${i}" aria-label="${i+1}컷 복제">📋 복제</button>
         </span>
         <button type="button" class="cut-flag" data-flag="motion" data-i="${i}" aria-pressed="${m.motion}">🎬 AI 모션</button>
-        <button type="button" class="cut-flag" data-flag="real" data-i="${i}" aria-pressed="${m.real}">📷 실사</button>
-        <button type="button" class="cut-toggle" data-open="chips" data-i="${i}" aria-expanded="false">🏷 장소·상황 칩</button>
+        <button type="button" class="cut-toggle" data-open="fx" data-i="${i}" aria-expanded="false">🎬 연출${m.fx.length ? ' ' + m.fx.length : ''}</button>
         <button type="button" class="cut-toggle" data-open="dialog" data-i="${i}" aria-expanded="false">💬 대사 순서${m.dialog.length ? ' ' + m.dialog.length : ''}</button>
       </div>
-      ${cutPhotoRowHTML(i)}
-      <div class="cut-panel" data-panel="chips" data-i="${i}" hidden>
-        ${CUE_CHIPS.map(g=>`
+      <div class="cut-panel" data-panel="fx" data-i="${i}" hidden>
+        ${FX_GROUPS.map(g=>`
           <div class="chip-group">
             <span class="glb">${g.label}</span>
-            <div class="qchips">${g.items.map(t=>`<button type="button" class="qchip" data-group="${g.key}" data-text="${esc(t)}" aria-pressed="false">${esc(t)}</button>`).join('')}</div>
+            <div class="qchips">${g.items.map(t=>`<button type="button" class="qchip${m.fx.indexOf(t)>=0?' on':''}" data-fx="${esc(t)}" aria-pressed="${m.fx.indexOf(t)>=0}">${esc(t)}</button>`).join('')}</div>
           </div>`).join('')}
-        <div class="chip-acts">
-          <span class="hint">골라서 한 번에 넣기 (여러 개 OK)</span>
-          <button type="button" class="qinsert" data-i="${i}" disabled>＋ 한 번에 넣기</button>
-        </div>
+        <p class="fx-note">누르면 바로 켜지고 꺼져요 · 여러 개 고르기 OK · 컷에 [연출: …] 로 붙어요</p>
       </div>
       <div class="cut-panel" data-panel="dialog" data-i="${i}" hidden>
         <div class="dlg-list" data-dlg-list="${i}">${dialogRowsHTML(i)}</div>
@@ -2393,55 +2384,7 @@ function buildCutFields(count){
   });
   paintEditorSensitive();
 }
-/* 📷 컷별 실사 사진 줄 — 기기 로컬 전용 */
-function cutPhotoRowHTML(i){
-  const ph = (form.cutPhotos && form.cutPhotos[i]) || '';
-  const m = form.cutMeta[i] || {};
-  const st = m.photoStyle || '';
-  const show = !!(m.real || ph || st);
-  return `<div class="cut-photo" data-photo="${i}"${show ? '' : ' hidden'}>
-    <div class="cp-line">
-      ${ph
-        ? `<span class="cp-thumb"><img src="${ph}" alt="${i+1}컷 실사 사진 미리보기"><button type="button" class="cp-del" data-photo-del="${i}" aria-label="${i+1}컷 실사 사진 빼기">✕</button></span>`
-        : `<button type="button" class="cp-add" data-photo-add="${i}">📷 실사 사진 미리 첨부</button>`}
-      <span class="cp-note" style="margin-top:0">🔒 이 기기에만 저장 · 서버·클라우드 전송 없음</span>
-    </div>
-    <div class="cp-styles" role="group" aria-label="${i+1}컷 실사 스타일">
-      <button type="button" class="cp-style${st==='sticker'?' on':''}" data-photo-style="sticker" data-i="${i}" aria-pressed="${st==='sticker'}">${PHOTO_STYLES.sticker.label}</button>
-      <button type="button" class="cp-style${st==='bg'?' on':''}" data-photo-style="bg" data-i="${i}" aria-pressed="${st==='bg'}">${PHOTO_STYLES.bg.label}</button>
-    </div>
-  </div>`;
-}
-function paintCutPhoto(i){
-  const row = document.querySelector(`#fCuts .cut-photo[data-photo="${i}"]`);
-  const m = form.cutMeta[i];
-  if(!row || !m) return;
-  row.outerHTML = cutPhotoRowHTML(i);
-}
-/* 사진 → 기기 안에서만 쓰는 압축 썸네일 (dataURL) */
-function compressPhotoFile(file, maxDim, quality){
-  return new Promise((resolve, reject)=>{
-    const url = URL.createObjectURL(file);
-    const img = new Image();
-    img.onload = ()=>{
-      try{
-        const iw = img.naturalWidth || img.width || 1, ih = img.naturalHeight || img.height || 1;
-        const s = Math.min(1, (maxDim || 420) / Math.max(iw, ih));
-        const w = Math.max(1, Math.round(iw * s)), h = Math.max(1, Math.round(ih * s));
-        const c = document.createElement('canvas'); c.width = w; c.height = h;
-        const ctx = c.getContext('2d');
-        ctx.fillStyle = '#FFFFFF'; ctx.fillRect(0, 0, w, h);
-        ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
-        ctx.drawImage(img, 0, 0, w, h);
-        const out = c.toDataURL('image/jpeg', quality || 0.72);
-        try{ URL.revokeObjectURL(url); }catch(e){}
-        resolve(out);
-      }catch(e){ try{ URL.revokeObjectURL(url); }catch(e2){} reject(e); }
-    };
-    img.onerror = ()=>{ try{ URL.revokeObjectURL(url); }catch(e){} reject(new Error('img')); };
-    img.src = url;
-  });
-}
+/* 사진 미리보기 줄은 없앰 (기기 로컬 전용 기능 제거) */
 function paintEditorSensitive(){
   const box = document.getElementById('fSens');
   if(!box) return;
@@ -2473,8 +2416,6 @@ document.getElementById('fCuts').addEventListener('click', e=>{
   if(e.target.closest('#fAddCut')){
     syncCutsFromDom();
     form.cuts = form.cuts.concat(['']);
-    if(!Array.isArray(form.cutPhotos)) form.cutPhotos = [];
-    form.cutPhotos.push(null);
     buildCutFields(form.cuts.length);
     const tas = [...document.querySelectorAll('#fCuts textarea')];
     const last = tas[tas.length-1];
@@ -2487,67 +2428,33 @@ document.getElementById('fCuts').addEventListener('click', e=>{
     syncCutsFromDom();
     const i = Number(cutAct.dataset.i), act = cutAct.dataset.cutAct;
     const list = form.cuts || [];
-    if(!Array.isArray(form.cutPhotos)) form.cutPhotos = [];
-    while(form.cutPhotos.length < list.length) form.cutPhotos.push(null);
     if(act === 'up' && i > 0){
       const t = list[i]; list[i] = list[i-1]; list[i-1] = t;
-      const p = form.cutPhotos[i]; form.cutPhotos[i] = form.cutPhotos[i-1]; form.cutPhotos[i-1] = p;
       form.cutMeta = [];
       buildCutFields(list.length);
       toast(`${i+1}컷을 ${i}컷 자리로 올렸어요 ▲`);
     }else if(act === 'down' && i < list.length - 1){
       const t = list[i]; list[i] = list[i+1]; list[i+1] = t;
-      const p = form.cutPhotos[i]; form.cutPhotos[i] = form.cutPhotos[i+1]; form.cutPhotos[i+1] = p;
       form.cutMeta = [];
       buildCutFields(list.length);
       toast(`${i+1}컷을 ${i+2}컷 자리로 내렸어요 ▼`);
     }else if(act === 'dup'){
       if(list.length >= 30){ toast('컷은 30개까지 넣을 수 있어요'); return; }
       list.splice(i + 1, 0, list[i]);
-      form.cutPhotos.splice(i + 1, 0, form.cutPhotos[i] || null);
       form.cutMeta = [];
       buildCutFields(list.length);
       toast(`${i+1}컷을 복제했어요 📋`);
     }
     return;
   }
-  /* 📷 실사 사진 미리 첨부 (기기 로컬 전용) */
-  const phAdd = e.target.closest('[data-photo-add]');
-  if(phAdd){
-    cutPhotoTarget = Number(phAdd.dataset.photoAdd);
-    const fi = document.getElementById('cutPhotoFile');
-    if(fi){ fi.value = ''; fi.click(); }
-    return;
-  }
-  const phDel = e.target.closest('[data-photo-del]');
-  if(phDel){
-    const i = Number(phDel.dataset.photoDel);
-    if(form.cutPhotos) form.cutPhotos[i] = null;
-    paintCutPhoto(i);
-    toast('실사 사진을 뺐어요');
-    return;
-  }
-  const phStyle = e.target.closest('[data-photo-style]');
-  if(phStyle){
-    const i = Number(phStyle.dataset.i), st = phStyle.dataset.photoStyle;
-    const m = form.cutMeta[i]; if(!m || !PHOTO_STYLES[st]) return;
-    m.photoStyle = (m.photoStyle === st) ? '' : st;
-    if(m.photoStyle) m.real = true;
-    form.cuts[i] = serializeCut(m);
-    const fb = document.querySelector(`#fCuts .cut-flag[data-flag="real"][data-i="${i}"]`);
-    if(fb) fb.setAttribute('aria-pressed', m.real ? 'true' : 'false');
-    paintCutPhoto(i);
-    toast(m.photoStyle ? `실사 스타일: ${PHOTO_STYLES[m.photoStyle].tag}` : '실사 스타일을 해제했어요');
-    return;
-  }
   const flagBtn = e.target.closest('.cut-flag');
   if(flagBtn){
     const i = Number(flagBtn.dataset.i), key = flagBtn.dataset.flag;
+    if(key !== 'motion') return;
     const m = form.cutMeta[i]; if(!m) return;
     m[key] = !m[key];
     flagBtn.setAttribute('aria-pressed', m[key] ? 'true' : 'false');
     form.cuts[i] = serializeCut(m);
-    if(key === 'real') paintCutPhoto(i);
     return;
   }
   const tog = e.target.closest('.cut-toggle');
@@ -2564,26 +2471,19 @@ document.getElementById('fCuts').addEventListener('click', e=>{
   }
   const chip = e.target.closest('.qchip');
   if(chip){
-    const on = chip.classList.toggle('on');
+    const row = chip.closest('.cutrow');
+    const i = Number(row.dataset.i);
+    const m = form.cutMeta[i]; if(!m) return;
+    const val = chip.dataset.fx; if(!val) return;
+    const at = m.fx.indexOf(val);
+    if(at >= 0) m.fx.splice(at, 1);
+    else m.fx.push(val);
+    const on = at < 0;
+    chip.classList.toggle('on', on);
     chip.setAttribute('aria-pressed', on ? 'true' : 'false');
-    const panel = chip.closest('.cut-panel');
-    const btn = panel.querySelector('.qinsert');
-    if(btn) btn.disabled = !panel.querySelector('.qchip.on');
-    return;
-  }
-  const ins = e.target.closest('.qinsert');
-  if(ins){
-    const i = Number(ins.dataset.i);
-    const panel = ins.closest('.cut-panel');
-    const on = [...panel.querySelectorAll('.qchip.on')];
-    if(!on.length) return;
-    insertChipsIntoCut(i, on.map(c=>({ group:c.dataset.group, text:c.dataset.text })));
-    on.forEach(c=>{ c.classList.remove('on'); c.setAttribute('aria-pressed','false'); });
-    ins.disabled = true;
-    panel.hidden = true;
-    const row = panel.closest('.cutrow');
-    const tog2 = row.querySelector('.cut-toggle[data-open="chips"]');
-    if(tog2) tog2.setAttribute('aria-expanded','false');
+    form.cuts[i] = serializeCut(m);
+    syncFxButton(i);
+    paintEditorSensitive();
     return;
   }
   const dlgAdd = e.target.closest('[data-dlg-add]');
@@ -2614,6 +2514,15 @@ document.getElementById('fCuts').addEventListener('click', e=>{
   }
 });
 document.getElementById('fCuts').addEventListener('input', e=>{
+  const pl = e.target.closest('.cut-place-in');
+  if(pl){
+    const i = Number(pl.dataset.place);
+    const m = form.cutMeta[i]; if(!m) return;
+    m.place = pl.value;
+    form.cuts[i] = serializeCut(m);
+    paintEditorSensitive();
+    return;
+  }
   const inn = e.target.closest('.cut-inner-in');
   if(inn){
     const i = Number(inn.dataset.inner);
@@ -2632,32 +2541,7 @@ document.getElementById('fCuts').addEventListener('input', e=>{
   form.cuts[i] = serializeCut(m);
   paintEditorSensitive();
 });
-/* 컷별 실사 사진 파일 선택 */
-let cutPhotoTarget = -1;
-(function bindCutPhotoFile(){
-  const fi = document.getElementById('cutPhotoFile');
-  if(!fi) return;
-  fi.addEventListener('change', async e=>{
-    const f = (e.target.files || [])[0];
-    e.target.value = '';
-    const i = cutPhotoTarget;
-    cutPhotoTarget = -1;
-    if(!f || i < 0) return;
-    if(!/^image\//.test(f.type)){ toast('이미지 파일을 골라주세요 📷'); return; }
-    try{
-      const data = await compressPhotoFile(f, 420, 0.72);
-      if(!Array.isArray(form.cutPhotos)) form.cutPhotos = [];
-      while(form.cutPhotos.length <= i) form.cutPhotos.push(null);
-      form.cutPhotos[i] = data;
-      const m = form.cutMeta[i];
-      if(m){ m.real = true; form.cuts[i] = serializeCut(m); }
-      const fb = document.querySelector(`#fCuts .cut-flag[data-flag="real"][data-i="${i}"]`);
-      if(fb) fb.setAttribute('aria-pressed','true');
-      paintCutPhoto(i);
-      toast('실사 사진을 이 기기에만 붙였어요 📷 (서버·클라우드 전송 없음)');
-    }catch(err){ toast('사진을 읽지 못했어요 · 다른 사진으로 시도해 주세요'); }
-  });
-})();
+/* 컷별 사진 파일 선택은 없앰 */
 document.getElementById('fCuts').addEventListener('change', e=>{
   const spk = e.target.closest('.dlg-spk');
   if(!spk) return;
@@ -2706,8 +2590,8 @@ function openEditor(id){
   const it = id ? items.find(i=>i.id===id) : null;
   form = it
     ? { author:it.author, category:it.category, status:it.status, cast:(Array.isArray(it.cast)? it.cast.slice() : []),
-        cuts:((it.cuts && it.cuts.length) ? it.cuts.slice() : ['','','','']), cutMeta:[], cutPhotos: photosOfItem(it.id) }
-    : { author:'모과', category:'wedding', status:'idea', cuts:['','','',''], cast:[], cutMeta:[], cutPhotos:[] };
+        cuts:((it.cuts && it.cuts.length) ? it.cuts.slice() : ['','','','']), cutMeta:[] }
+    : { author:'모과', category:'wedding', status:'idea', cuts:['','','',''], cast:[], cutMeta:[] };
   expandArm = 0;
   if(expandArmTimer){ clearTimeout(expandArmTimer); expandArmTimer = null; }
   const exBtn = document.getElementById('pasteExpand');
@@ -2761,11 +2645,6 @@ function saveEditor(){
     items.unshift(saved);
   }
   persist();
-  /* 📷 실사 미리보기는 기기 로컬 전용 저장 (items·Supabase·JSON에 넣지 않음) */
-  const savedPhotos = Array.isArray(form.cutPhotos) ? form.cutPhotos.slice(0, cuts.length) : [];
-  if(savedPhotos.some(Boolean)) localPhotos[saved.id] = savedPhotos;
-  else if(localPhotos[saved.id]) delete localPhotos[saved.id];
-  saveLocalPhotos();
   pushOne(saved);
   renderAll();
   closeSheet('shEditor','bdEditor');
@@ -2797,14 +2676,15 @@ function openDetail(id){
     </div>
     ${cuts.length ? cuts.map(x=>{
       const pm = parseCutRaw(x.t);
-      const lp = (Array.isArray(localPhotos[it.id]) && localPhotos[it.id][x.i]) || '';
-      const flags = (pm.motion || pm.real || pm.photoStyle || lp)
-        ? `<div class="d-cut-flags">${pm.motion ? '<span class="d-flag motion">🎬 AI 모션</span>' : ''}${pm.real ? '<span class="d-flag real">📷 실사</span>' : ''}${pm.photoStyle ? `<span class="d-flag real">${pm.photoStyle==='sticker'?PHOTO_STYLES.sticker.label:PHOTO_STYLES.bg.label}</span>` : ''}${lp ? '<span class="d-flag photo">🔒 실사 미리보기</span>' : ''}</div>` : '';
-      const photo = lp ? `<img class="d-photo" src="${lp}" alt="${x.i+1}컷 실사 사진 미리보기">` : '';
+      const flagBits = [];
+      if(pm.motion) flagBits.push('<span class="d-flag motion">🎬 AI 모션</span>');
+      if(pm.place) flagBits.push(`<span class="d-flag place">📍 ${esc(pm.place)}</span>`);
+      pm.fx.forEach(f=>flagBits.push(`<span class="d-flag fx">${esc(f)}</span>`));
+      const flags = flagBits.length ? `<div class="d-cut-flags">${flagBits.join('')}</div>` : '';
       const inner = pm.inner ? `<div class="d-inner">💭 ${esc(pm.inner)}</div>` : '';
       const dlg = pm.dialog.length
         ? `<div class="d-dialog">${pm.dialog.map((r,k)=>`<div class="d-dlg"><span class="no">${CIRCLED[k] || (k+1)}</span><b>${esc(r.who)}</b><span>${esc(r.tx)}</span></div>`).join('')}</div>` : '';
-      return `<div class="d-cut"><span class="cutno">${x.i+1}컷</span><div class="d-cut-main">${flags}${photo}${pm.desc ? `<p>${esc(pm.desc)}</p>` : ''}${inner}${dlg}</div></div>`;
+      return `<div class="d-cut"><span class="cutno">${x.i+1}컷</span><div class="d-cut-main">${flags}${pm.desc ? `<p>${esc(pm.desc)}</p>` : ''}${inner}${dlg}</div></div>`;
     }).join('')
       : '<div class="d-cut"><p style="color:#B3A492">아직 컷을 안 적었어요. 수정해서 채워볼까요?</p></div>'}
     ${it.memo ? `<div class="d-memo"><span class="lb">📌 자유 메모</span>${esc(it.memo)}</div>` : ''}
@@ -2861,8 +2741,8 @@ function buildCopyText(it){
   }
   const flags = cutFlagList(it.cuts);
   if(flags.motion.length) lines.push(`🎬 AI 모션: ${flags.motion.join('·')}컷`);
-  if(flags.real.length) lines.push(`📷 실사 첨부: ${flags.real.join('·')}컷`);
-  if(flags.styles.length) lines.push('📷 실사 스타일: ' + flags.styles.map(s=>`${s.i}컷 ${s.short}`).join(' · '));
+  if(flags.places.length) lines.push('📍 장소: ' + flags.places.map(p=>`${p.i}컷 ${p.place}`).join(' · '));
+  if(flags.fx.length) lines.push('🎬 연출: ' + flags.fx.map(x=>`${x.i}컷 ${x.fx.join(', ')}`).join(' · '));
   lines.push('');
   const cuts = (it.cuts||[]).map((t,i)=>({t:(t||'').trim(), i})).filter(x=>x.t);
   if(cuts.length) cuts.forEach(x=>lines.push(`${x.i+1}컷: ${cutForCopy(x.t)}`));
@@ -3264,7 +3144,6 @@ async function ocrRun(files){
 function ocrSplitInto(cuts){
   if(!cuts.length) return;
   form.cuts = cuts.slice();
-  form.cutPhotos = [];
   buildCutFields(cuts.length);
 }
 function ocrSplitCuts(){
@@ -3471,7 +3350,6 @@ function applyPastedText(raw){
   if(filled){
     const n = Math.max(4, P.cuts.length);
     form.cuts = Array.from({ length:n }, (_, i)=> P.cuts[i] || '');
-    form.cutPhotos = [];
     buildCutFields(n);
   }
   if(P.memo) F.memo().value = P.memo;
@@ -3620,7 +3498,7 @@ function kakaoTurnsToCuts(turns){
     const rows = turns.slice(pos, pos + size).map(t=>({ who:t.who, tx:t.tx }));
     pos += size;
     if(!rows.length) continue;
-    cuts.push(serializeCut({ motion:false, real:false, photoStyle:'', desc:'[장소: 카톡방]', inner:'', dialog:rows }));
+    cuts.push(serializeCut({ motion:false, desc:'[장소: 카톡방]', inner:'', dialog:rows }));
   }
   return cuts.slice(0, 11);
 }
@@ -3631,7 +3509,6 @@ function applyKakaoText(raw){
   if(!turns.length){ toast('카톡 대화를 못 읽었어요 · [이름] [오후 3:21] 내용 형식인지 확인해 주세요'); return; }
   const cuts = kakaoTurnsToCuts(turns);
   form.cuts = cuts.slice();
-  form.cutPhotos = [];
   buildCutFields(Math.max(4, cuts.length));
   if(!F.memo().value.trim()){
     F.memo().value = memoRoomSync(turns.map(t=>`${t.who}: ${t.tx}`).join('\n'));
@@ -3841,8 +3718,6 @@ function deleteItem(id){
   if(!it.deleted){ it.deleted = true; it.updated_at = nowISO(); }
   items = items.filter(i=>i.id!==id);
   persist();
-  /* 기기 로컬 실사 미리보기도 함께 정리 */
-  if(localPhotos[id]){ delete localPhotos[id]; saveLocalPhotos(); }
   if(syncState !== 'off') softDeleteRemote(it);
   renderAll();
   closeAll();
@@ -4467,7 +4342,6 @@ function expandStoryFromPaste(){
   const res = expandStoryTo11(raw, F.title().value.trim());
   if(res.title && !F.title().value.trim()) F.title().value = res.title;
   form.cuts = res.cuts.slice();
-  form.cutPhotos = [];
   buildCutFields(11);
   paintForm();
   const box = document.getElementById('pasteBox'); if(box) box.open = false;
@@ -5348,7 +5222,6 @@ document.getElementById('sImportFile').addEventListener('change', async e=>{
 
 /* ---------- boot ---------- */
 loadLocal();
-loadLocalPhotos();
 loadCharOverrides();
 loadChat();
 loadMaskRules();
